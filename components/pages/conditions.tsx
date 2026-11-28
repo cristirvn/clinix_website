@@ -1,10 +1,14 @@
-import { ButtonLink, Card, Section } from "@/components/ui/primitives";
+import { ButtonLink, Section } from "@/components/ui/primitives";
+import { OpenDetailsOnHash } from "@/components/pages/OpenDetailsOnHash";
 import { Reveal } from "@/components/ui/Reveal";
 import { L } from "@/components/ui/L";
 import type { ConditionItem, ConditionsContent } from "@/content/conditions/types";
 
-/** One condition: description, the services that help, then ONE main step (test, or the LP when there is no test). */
-function ConditionCard({
+/**
+ * One condition as a compact list row (plus icon + name). Opening it shows the
+ * description, the services that help, then ONE main step (test, or the LP).
+ */
+function ConditionRow({
   item,
   description,
   ui,
@@ -16,41 +20,52 @@ function ConditionCard({
   serviceNames: Record<string, string>;
 }) {
   return (
-    <Card className="flex h-full flex-col">
-      <h2 className="text-[2rem] leading-[1.08] sm:text-[2.5rem]">{item.title}</h2>
-      <p className="mt-4 text-lg text-ink-soft">{description}</p>
-      {item.services.length > 0 && (
-        <div className="mt-6">
-          <p className="text-[0.875rem] font-semibold text-accent">{ui.servicesLabel}</p>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {item.services.map((s) => (
-              <li key={s}>
-                <L
-                  href={`/servicii/${s}`}
-                  className="inline-flex min-h-11 items-center rounded-full border border-line bg-bg px-4 text-[0.95rem] font-semibold transition hover:border-primary hover:text-primary"
-                >
-                  {serviceNames[s]}
-                </L>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      <div className="mt-auto flex flex-col gap-4 pt-8 sm:flex-row sm:items-center sm:gap-6">
-        {item.quiz ? (
-          <>
-            <ButtonLink href={`/chestionare/${item.quiz}`}>{ui.takeTest}</ButtonLink>
-            {item.lp && (
-              <ButtonLink href={item.lp} variant="ghost">
-                {ui.lpLink}
-              </ButtonLink>
-            )}
-          </>
-        ) : (
-          item.lp && <ButtonLink href={item.lp}>{ui.lpPrimary}</ButtonLink>
+    <details id={item.id} className="group scroll-mt-28">
+      <summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 py-4 text-lg font-semibold transition-colors hover:text-accent sm:text-xl [&::-webkit-details-marker]:hidden">
+        <span
+          aria-hidden="true"
+          className="relative flex h-8 w-8 flex-none items-center justify-center rounded-full border-2 border-accent text-accent transition-[background-color,transform] duration-300 group-open:rotate-180 group-open:bg-accent group-open:text-on-accent"
+        >
+          <span className="absolute h-[2px] w-3 bg-current" />
+          <span className="absolute h-3 w-[2px] bg-current transition-transform duration-300 group-open:scale-y-0" />
+        </span>
+        <h2 className="font-[inherit] text-[length:inherit] font-semibold leading-snug tracking-normal">{item.title}</h2>
+      </summary>
+      <div className="pb-8 pl-12">
+        <p className="text-ink-soft">{description}</p>
+        {item.services.length > 0 && (
+          <div className="mt-5">
+            <p className="text-[0.875rem] font-semibold text-accent">{ui.servicesLabel}</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {item.services.map((s) => (
+                <li key={s}>
+                  <L
+                    href={`/servicii/${s}`}
+                    className="inline-flex min-h-11 items-center rounded-full border border-line bg-bg px-4 text-[0.95rem] font-semibold transition hover:border-primary hover:text-primary"
+                  >
+                    {serviceNames[s]}
+                  </L>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+          {item.quiz ? (
+            <>
+              <ButtonLink href={`/chestionare/${item.quiz}`}>{ui.takeTest}</ButtonLink>
+              {item.lp && (
+                <ButtonLink href={item.lp} variant="ghost">
+                  {ui.lpLink}
+                </ButtonLink>
+              )}
+            </>
+          ) : (
+            item.lp && <ButtonLink href={item.lp}>{ui.lpPrimary}</ButtonLink>
+          )}
+        </div>
       </div>
-    </Card>
+    </details>
   );
 }
 
@@ -64,16 +79,22 @@ export function ConditionList({
   serviceNames: Record<string, string>;
 }) {
   return (
-    <Section tone="alt" className="!pt-14 sm:!pt-20">
-      <ul className="grid gap-6 lg:grid-cols-2">
-        {content.items.map((item, i) => (
-          <li key={item.id} id={item.id} className="scroll-mt-28">
-            <Reveal delay={(i % 2) * 60} className="h-full">
-              <ConditionCard item={item} description={descriptions[item.id]} ui={content.ui} serviceNames={serviceNames} />
-            </Reveal>
-          </li>
-        ))}
-      </ul>
+    <Section narrow className="!pt-14 sm:!pt-20">
+      <OpenDetailsOnHash />
+      <Reveal>
+        <div className="h-[3px] rounded-full bg-accent" aria-hidden="true" />
+        <div className="divide-y divide-line border-b border-line">
+          {content.items.map((item) => (
+            <ConditionRow
+              key={item.id}
+              item={item}
+              description={descriptions[item.id]}
+              ui={content.ui}
+              serviceNames={serviceNames}
+            />
+          ))}
+        </div>
+      </Reveal>
     </Section>
   );
 }
