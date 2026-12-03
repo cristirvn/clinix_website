@@ -47,6 +47,13 @@ export const ro = {
     disclaimer:
       "Informațiile de pe acest site au caracter informativ și nu înlocuiesc consultul medical. Testele online sunt instrumente de auto-evaluare, nu diagnostice.",
   },
+  /** Links to /aparatura (menu, footer, service pages, /cum-functioneaza). */
+  equipment: {
+    nav: "Aparatele noastre",
+    menuLink: "Vezi aparatele și cum lucrează",
+    serviceLink: "Cum funcționează aparatul",
+    teaser: "Vrei să vezi aparatele de aproape?",
+  },
   common: {
     callUs: "Sună-ne",
     whatsapp: "Scrie-ne pe WhatsApp",
@@ -58,6 +65,7 @@ export const ro = {
     takeTest: "Fă testul →",
     playVideo: "Pornește video",
     videoSoon: "Video în curând",
+    photoSoon: "Fotografie în curând",
     bookOnline: "Programează-te online",
     bookWhatsapp: "Programează-te pe WhatsApp",
     whatsappShort: "Scrie-ne pe WhatsApp",

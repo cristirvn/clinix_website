@@ -71,6 +71,11 @@ export function Footer({ locale }: { locale: Locale }) {
                   {dict.nav.neurofit}
                 </L>
               </li>
+              <li>
+                <L href="/aparatura" className={LINK}>
+                  {dict.equipment.nav}
+                </L>
+              </li>
             </ul>
           </nav>
 

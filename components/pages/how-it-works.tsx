@@ -1,4 +1,6 @@
 import { ButtonLink, CheckItem, Eyebrow, Section, SectionHead } from "@/components/ui/primitives";
+import { L } from "@/components/ui/L";
+import { ArrowIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { VideoPlayer } from "@/components/ui/VideoPlayer";
 import { RecommendedStrip } from "@/components/pages/shared";
@@ -64,7 +66,14 @@ function ServiceBlock({ service, feelsTitle, flip }: { service: Service; feelsTi
   );
 }
 
-export function ServiceBlocks({ content }: { content: HowItWorksContent["services"] }) {
+/** `equipment`: an optional quiet line under the blocks, pointing to /aparatura. */
+export function ServiceBlocks({
+  content,
+  equipment,
+}: {
+  content: HowItWorksContent["services"];
+  equipment?: { text: string; label: string; href: string };
+}) {
   return (
     <Section>
       <SectionHead title={content.title} lead={content.lead} />
@@ -73,6 +82,15 @@ export function ServiceBlocks({ content }: { content: HowItWorksContent["service
           <ServiceBlock key={service.id} service={service} feelsTitle={content.feelsTitle} flip={i % 2 === 1} />
         ))}
       </div>
+      {equipment && (
+        <p className="mt-20 flex flex-col gap-1 border-t border-line pt-8 text-lg sm:mt-28 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3">
+          <span className="text-ink-soft">{equipment.text}</span>
+          <L href={equipment.href} className="link-draw inline-flex min-h-11 items-center gap-2 self-start font-semibold text-primary">
+            {equipment.label}
+            <ArrowIcon size={18} />
+          </L>
+        </p>
+      )}
     </Section>
   );
 }

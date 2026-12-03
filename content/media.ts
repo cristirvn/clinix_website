@@ -56,6 +56,13 @@ export const VIDEOS = {
   lpSomnBTestimonialMihaela: { src: "", duration: "1:58" },
   lpSomnBTestimonialBogdan: { src: "", duration: "2:22" },
   lpSomnBTestimonialCorina: { src: "", duration: "1:35" },
+  /** /aparatura — one short video per device ("how the device works"); set from /admin. */
+  equipmentBrainmap: { src: "", duration: "" },
+  equipmentNeurofeedback: { src: "", duration: "" },
+  equipmentTavns: { src: "", duration: "" },
+  equipmentTpbm: { src: "", duration: "" },
+  equipmentCes: { src: "", duration: "" },
+  equipmentEmsella: { src: "", duration: "" },
 } satisfies Record<string, MediaVideo>;
 
 export type VideoKey = keyof typeof VIDEOS;
@@ -64,7 +71,9 @@ export type VideoKey = keyof typeof VIDEOS;
  * Photos. `/photos/…` are the clinic's own (shot at the clinic, exported as
  * WebP from the originals: max ~2000px, metadata stripped). The rest are
  * Unsplash stand-ins (free licence) for things the clinic has no photo of yet;
- * Unsplash URLs get resized automatically by <Photo>.
+ * Unsplash URLs get resized automatically by <Photo>. Any photo can be
+ * replaced from /admin ("Toate fotografiile"); an empty `src` shows a neutral
+ * "Fotografie în curând" frame until the clinic sets one there.
  */
 export interface MediaImage {
   src: string;
@@ -155,6 +164,13 @@ export const IMAGES = {
     src: "/photos/emsella.webp",
     alt: { ro: "Scaunul EmSella și consola lui, în clinică", en: "The EmSella chair and its console at the clinic" },
   },
+  /** /aparatura — one photo per device, set from /admin (empty until then). */
+  equipmentBrainmap: { src: "", alt: { ro: "Casca BrainMap (qEEG) din clinică", en: "The BrainMap (qEEG) headset at the clinic" } },
+  equipmentNeurofeedback: { src: "", alt: { ro: "Aparatul de neurofeedback din clinică", en: "The neurofeedback equipment at the clinic" } },
+  equipmentTavns: { src: "", alt: { ro: "Aparatul taVNS și electrodul pentru ureche", en: "The taVNS device and its ear electrode" } },
+  equipmentTpbm: { src: "", alt: { ro: "Casca tPBM, cu lumină infraroșie", en: "The tPBM headset, with infrared light" } },
+  equipmentCes: { src: "", alt: { ro: "Aparatul CES și clipsurile pentru urechi", en: "The CES device and its ear clips" } },
+  equipmentEmsella: { src: "", alt: { ro: "Scaunul EmSella din clinică", en: "The EmSella chair at the clinic" } },
 } satisfies Record<string, MediaImage>;
 
 export type ImageKey = keyof typeof IMAGES;

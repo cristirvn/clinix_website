@@ -22,8 +22,11 @@ const SERVICE_IMAGES: Record<string, ImageKey> = {
 };
 import type { ServiceContent, ServicesIndexContent } from "@/content/services/types";
 
-/** Service page top: title + lead, then the video straight away (the client's "video at the top"). */
-export function ServiceHero({ service }: { service: ServiceContent }) {
+/**
+ * Service page top: title + lead, then the video straight away (the client's "video at the top").
+ * `deviceLink`: a quiet text link under the video to the device on /aparatura (device services only).
+ */
+export function ServiceHero({ service, deviceLink }: { service: ServiceContent; deviceLink?: { href: string; label: string } }) {
   return (
     <HeroPanel narrow>
       <h1 className="t-h1">
@@ -35,6 +38,14 @@ export function ServiceHero({ service }: { service: ServiceContent }) {
       <div className="liquid-glass rise-in mt-10 rounded-[var(--radius-media)] p-2 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.6)] sm:mt-12" style={{ animationDelay: "260ms" }}>
         <VideoPlayer video={service.video} title={service.hero.videoTitle} />
       </div>
+      {deviceLink && (
+        <p className="rise-in mt-5 text-center sm:mt-6" style={{ animationDelay: "340ms" }}>
+          <L href={deviceLink.href} className="link-draw inline-flex min-h-11 items-center gap-2 text-[1.02rem] font-semibold text-on-dark-soft transition-colors hover:text-on-dark">
+            {deviceLink.label}
+            <ArrowIcon size={16} />
+          </L>
+        </p>
+      )}
     </HeroPanel>
   );
 }

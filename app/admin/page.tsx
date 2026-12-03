@@ -4,12 +4,19 @@ import { uploadMode } from "@/lib/cms/upload";
 import { EMPTY_CMS } from "@/lib/cms/types";
 import { getServiceList } from "@/content/services";
 import { getTherapistList } from "@/content/therapists";
-import { AdminApp, type AdminService } from "@/components/admin/AdminApp";
+import { DEVICE_IDS, DEVICE_MEDIA, DEVICE_TEXT_FIELDS, type DeviceCopy, type DeviceTextField } from "@/content/pages/equipment";
+import { equipment as equipmentRo } from "@/content/pages/ro/equipment";
+import { equipment as equipmentEn } from "@/content/pages/en/equipment";
+import { AdminApp, type AdminDevice, type AdminService } from "@/components/admin/AdminApp";
 import { LoginForm } from "@/components/admin/LoginForm";
 
 export const dynamic = "force-dynamic";
 
-/** `/admin` — the clinic's control panel: every video on the site + testimonials. */
+/** A device's current site text, as /admin shows it (steps one per line). */
+const textOf = (c: DeviceCopy) =>
+  Object.fromEntries(DEVICE_TEXT_FIELDS.map((f) => [f, f === "steps" ? c.steps.join("\n") : c[f]])) as Record<DeviceTextField, string>;
+
+/** `/admin` — the clinic's control panel: every video and photo on the site, testimonials, the equipment page. */
 export default async function AdminPage() {
   if (!adminConfigured()) {
     return (
@@ -47,5 +54,15 @@ export default async function AdminPage() {
       alwaysShown: true,
     })),
   ];
-  return <AdminApp initial={data} services={services} storage={storageMode()} uploadMode={uploadMode()} loadError={loadError} />;
+  // /aparatura: per device its video, its photo and (optionally) its texts.
+  const devices: AdminDevice[] = DEVICE_IDS.map((id) => ({
+    id,
+    name: equipmentRo.devices[id].name,
+    href: `/aparatura#${id}`,
+    ...DEVICE_MEDIA[id],
+    defaults: { ro: textOf(equipmentRo.devices[id]), en: textOf(equipmentEn.devices[id]) },
+  }));
+  return (
+    <AdminApp initial={data} services={services} devices={devices} storage={storageMode()} uploadMode={uploadMode()} loadError={loadError} />
+  );
 }

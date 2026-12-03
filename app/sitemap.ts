@@ -26,6 +26,7 @@ const STATIC_PAGES: Array<{ path: string; priority: number; changeFrequency: "we
   { path: "/servicii", priority: 0.8, changeFrequency: "monthly" },
   { path: "/afectiuni-tratate", priority: 0.8, changeFrequency: "monthly" },
   { path: "/cum-functioneaza", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/aparatura", priority: 0.6, changeFrequency: "monthly" },
   { path: "/tarife", priority: 0.7, changeFrequency: "monthly" },
   { path: "/pentru-copii", priority: 0.7, changeFrequency: "monthly" },
   { path: "/chestionare", priority: 0.7, changeFrequency: "monthly" },

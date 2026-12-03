@@ -2,13 +2,17 @@ import { handleUpload, handleUploadPresigned, type HandleUploadBody } from "@ver
 import { issueSignedToken } from "@vercel/blob";
 import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/cms/auth";
-import { MAX_VIDEO_BYTES, VIDEO_UPLOAD_TYPES } from "@/lib/cms/types";
+import { IMAGE_UPLOAD_TYPES, MAX_IMAGE_BYTES, MAX_VIDEO_BYTES, VIDEO_UPLOAD_TYPES } from "@/lib/cms/types";
 import { uploadMode } from "@/lib/cms/upload";
 
 /**
- * /admin video uploads go straight from the browser to Vercel Blob (files are
- * far bigger than a function request may be); this route only hands out a
- * short-lived permission for ONE video file, and only to a logged-in admin.
+ * /admin uploads go straight from the browser to Vercel Blob (videos are far
+ * bigger than a function request may be); this route only hands out a
+ * short-lived permission for ONE file, and only to a logged-in admin:
+ *  - `video/<name>.(mp4|mov|webm|m4v)` — video types only, up to 2 GB;
+ *  - `image/<name>.(jpg|jpeg|png|webp|avif)` — photo types only, up to 8 MB.
+ * The rules follow the requested path, and Blob enforces the content type and
+ * size of the actual upload against them.
  *
  *  - "token" mode: the store's BLOB_READ_WRITE_TOKEN signs a client token.
  *  - "presigned" mode: stores connected with OIDC (BLOB_STORE_ID, no token)
@@ -17,10 +21,16 @@ import { uploadMode } from "@/lib/cms/upload";
  * No upload-completed callback is used: the browser gets the file's URL back
  * and saves it in the testimonial / video slot through the normal admin action.
  */
-const PATH = /^video\/[a-z0-9][a-z0-9-]{0,80}\.(mp4|mov|webm|m4v)$/;
+const RULES = [
+  { path: /^video\/[a-z0-9][a-z0-9-]{0,80}\.(mp4|mov|webm|m4v)$/, types: VIDEO_UPLOAD_TYPES, max: MAX_VIDEO_BYTES },
+  { path: /^image\/[a-z0-9][a-z0-9-]{0,80}\.(jpg|jpeg|png|webp|avif)$/, types: IMAGE_UPLOAD_TYPES, max: MAX_IMAGE_BYTES },
+];
 
-function check(pathname: string) {
-  if (!PATH.test(pathname)) throw new Error("Invalid file name");
+/** The upload rules for a requested file path; anything else is refused. */
+function rulesFor(pathname: string) {
+  const rule = RULES.find((r) => r.path.test(pathname));
+  if (!rule) throw new Error("Invalid file name");
+  return rule;
 }
 
 export async function POST(request: Request): Promise<NextResponse> {
@@ -35,10 +45,10 @@ export async function POST(request: Request): Promise<NextResponse> {
         body,
         request,
         onBeforeGenerateToken: async (pathname) => {
-          check(pathname);
+          const rule = rulesFor(pathname);
           return {
-            allowedContentTypes: VIDEO_UPLOAD_TYPES,
-            maximumSizeInBytes: MAX_VIDEO_BYTES,
+            allowedContentTypes: rule.types,
+            maximumSizeInBytes: rule.max,
             addRandomSuffix: true,
             validUntil: Date.now() + 2 * 60 * 60 * 1000,
           };
@@ -53,16 +63,16 @@ export async function POST(request: Request): Promise<NextResponse> {
       body: body as Parameters<typeof handleUploadPresigned>[0]["body"],
       request,
       getSignedToken: async (pathname) => {
-        check(pathname);
+        const rule = rulesFor(pathname);
         const validUntil = Date.now() + 2 * 60 * 60 * 1000;
         const token = await issueSignedToken({
           pathname,
           operations: ["put"],
-          allowedContentTypes: VIDEO_UPLOAD_TYPES,
-          maximumSizeInBytes: MAX_VIDEO_BYTES,
+          allowedContentTypes: rule.types,
+          maximumSizeInBytes: rule.max,
           validUntil,
         });
-        return { token, urlOptions: { addRandomSuffix: true, allowedContentTypes: VIDEO_UPLOAD_TYPES, maximumSizeInBytes: MAX_VIDEO_BYTES, validUntil } };
+        return { token, urlOptions: { addRandomSuffix: true, allowedContentTypes: rule.types, maximumSizeInBytes: rule.max, validUntil } };
       },
     });
     return NextResponse.json(result);

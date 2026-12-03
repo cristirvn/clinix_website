@@ -1,6 +1,7 @@
 import { SERVICE_SLUGS, type ServiceSlug } from "@/content/services/types";
 import { THERAPIST_SLUGS, type TherapistSlug } from "@/content/therapists/types";
-import { VIDEOS, type VideoKey } from "@/content/media";
+import { IMAGES, VIDEOS, type ImageKey, type VideoKey } from "@/content/media";
+import { DEVICE_TEXT_FIELDS, isDeviceId, type DeviceCopy, type DeviceId, type DeviceTextField } from "@/content/pages/equipment";
 
 /**
  * Content the clinic edits itself in `/admin` (no deploy needed):
@@ -10,6 +11,10 @@ import { VIDEOS, type VideoKey } from "@/content/media";
  *    also in the home carousel; plus any service / psychotherapist pages
  *    ticked. The site's starting video cards are seeded in (`./seed.ts`).
  *    Videos can be uploaded from /admin (Vercel Blob) or linked.
+ *  - any photo on the site (every key in `content/media.ts` IMAGES), uploaded
+ *    from /admin (Vercel Blob) or linked;
+ *  - the text of each device on /aparatura (optional, per field and language;
+ *    an empty field keeps the copy from `content/pages/{ro,en}/equipment.ts`).
  *
  * Everything else on the site still lives in `content/`.
  */
@@ -51,9 +56,20 @@ export interface CmsTestimonial {
   visible: boolean;
 }
 
+/**
+ * /aparatura text set in /admin for one device. Each field is per language;
+ * an empty language keeps that language's copy from the content files.
+ * `steps`: one step per line.
+ */
+export type DeviceTextOverride = Partial<Record<DeviceTextField, Bilingual>>;
+
 export interface CmsData {
   /** Video links by `content/media.ts` key (YouTube / Vimeo / .mp4). Missing → that key's default. */
   media: Partial<Record<VideoKey, string>>;
+  /** Photo links by `content/media.ts` IMAGES key (https image). Missing → that key's default. */
+  images: Partial<Record<ImageKey, string>>;
+  /** /aparatura text overrides, by device. */
+  equipment: Partial<Record<DeviceId, DeviceTextOverride>>;
   /** In display order. */
   testimonials: CmsTestimonial[];
   /**
@@ -65,7 +81,7 @@ export interface CmsData {
   updatedAt: string | null;
 }
 
-export const EMPTY_CMS: CmsData = { media: {}, testimonials: [], seeded: false, updatedAt: null };
+export const EMPTY_CMS: CmsData = { media: {}, images: {}, equipment: {}, testimonials: [], seeded: false, updatedAt: null };
 
 export const isServiceSlug = (v: unknown): v is ServiceSlug =>
   typeof v === "string" && (SERVICE_SLUGS as readonly string[]).includes(v);
@@ -77,6 +93,48 @@ export const isTestimonialPage = (v: unknown): v is TestimonialPage =>
   isServiceSlug(v) || (typeof v === "string" && (THERAPIST_SLUGS as readonly string[]).includes(v));
 
 export const isVideoKey = (v: unknown): v is VideoKey => typeof v === "string" && Object.prototype.hasOwnProperty.call(VIDEOS, v);
+
+export const isImageKey = (v: unknown): v is ImageKey => typeof v === "string" && Object.prototype.hasOwnProperty.call(IMAGES, v);
+
+/** A photo link: any https address (an uploaded file or a pasted link). Empty string = "no photo". */
+export function isAcceptedImageUrl(url: string): boolean {
+  if (!url) return true;
+  if (url.length > 500) return false;
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" && Boolean(u.hostname);
+  } catch {
+    return false;
+  }
+}
+
+/** Max length per /aparatura text field (steps: all lines together). */
+export const DEVICE_TEXT_MAX: Record<DeviceTextField, number> = { tagline: 240, intro: 900, steps: 1200, feel: 500, duration: 80, model: 160 };
+
+/** Cleans one device's text from /admin or storage: trimmed, capped, empty fields dropped. */
+export function normalizeDeviceText(raw: unknown): DeviceTextOverride {
+  const out: DeviceTextOverride = {};
+  if (!raw || typeof raw !== "object") return out;
+  for (const f of DEVICE_TEXT_FIELDS) {
+    const v = (raw as Record<string, unknown>)[f];
+    const o = (v && typeof v === "object" ? v : {}) as Record<string, unknown>;
+    const clean = (x: unknown) =>
+      typeof x !== "string"
+        ? ""
+        : f === "steps"
+          ? x
+              .split(/\r?\n/)
+              .map((l) => l.trim())
+              .filter(Boolean)
+              .slice(0, 6)
+              .join("\n")
+              .slice(0, DEVICE_TEXT_MAX[f])
+          : x.trim().replace(/\s+/g, " ").slice(0, DEVICE_TEXT_MAX[f]);
+    const b = { ro: clean(o.ro), en: clean(o.en) };
+    if (b.ro || b.en) out[f] = b;
+  }
+  return out;
+}
 
 /** Accepts YouTube, Vimeo or a direct https video file. Empty string = "no video". */
 export function isAcceptedVideoUrl(url: string): boolean {
@@ -111,6 +169,23 @@ export function normalizeCms(raw: unknown): CmsData {
     }
   }
 
+  const images: CmsData["images"] = {};
+  if (r.images && typeof r.images === "object") {
+    for (const [k, v] of Object.entries(r.images as Record<string, unknown>)) {
+      const url = str(v, 500);
+      if (isImageKey(k) && url && isAcceptedImageUrl(url)) images[k] = url;
+    }
+  }
+
+  const equipment: CmsData["equipment"] = {};
+  if (r.equipment && typeof r.equipment === "object") {
+    for (const [k, v] of Object.entries(r.equipment as Record<string, unknown>)) {
+      if (!isDeviceId(k)) continue;
+      const text = normalizeDeviceText(v);
+      if (Object.keys(text).length) equipment[k] = text;
+    }
+  }
+
   const testimonials: CmsTestimonial[] = [];
   if (Array.isArray(r.testimonials)) {
     for (const t of r.testimonials as Array<Record<string, unknown>>) {
@@ -138,7 +213,30 @@ export function normalizeCms(raw: unknown): CmsData {
     }
   }
 
-  return { media, testimonials, seeded: r.seeded === true, updatedAt: typeof r.updatedAt === "string" ? r.updatedAt : null };
+  return { media, images, equipment, testimonials, seeded: r.seeded === true, updatedAt: typeof r.updatedAt === "string" ? r.updatedAt : null };
+}
+
+/**
+ * A device's /aparatura copy with the clinic's /admin text on top. Per field
+ * and language: a field left empty for this language keeps the content file's
+ * copy (so English never shows Romanian text the clinic typed for .ro).
+ */
+export function withDeviceText(copy: DeviceCopy, override: DeviceTextOverride | undefined, locale: "ro" | "en"): DeviceCopy {
+  if (!override) return copy;
+  const get = (f: DeviceTextField) => override[f]?.[locale]?.trim() ?? "";
+  const steps = get("steps")
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean);
+  return {
+    ...copy,
+    tagline: get("tagline") || copy.tagline,
+    intro: get("intro") || copy.intro,
+    steps: steps.length ? steps : copy.steps,
+    feel: get("feel") || copy.feel,
+    duration: get("duration") || copy.duration,
+    model: get("model") || copy.model,
+  };
 }
 
 /** The visitor's language, falling back to Romanian when the English field is empty. */
@@ -154,3 +252,12 @@ export const isShowable = (t: CmsTestimonial) => t.visible && (t.kind === "video
 export const MAX_VIDEO_BYTES = 2 * 1024 * 1024 * 1024;
 /** File types /admin accepts for upload. */
 export const VIDEO_UPLOAD_TYPES = ["video/mp4", "video/quicktime", "video/webm", "video/x-m4v"];
+
+/**
+ * Max size of one photo file stored from /admin (also enforced by the upload
+ * token). /admin shrinks big photos in the browser first (max 2400 px, WebP /
+ * JPEG), so a normal phone photo arrives at well under 1 MB.
+ */
+export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+/** Photo types the upload token allows. */
+export const IMAGE_UPLOAD_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"];

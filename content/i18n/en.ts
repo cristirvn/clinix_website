@@ -45,6 +45,13 @@ export const en: Dictionary = {
     disclaimer:
       "The information on this site is for general information only and does not replace a medical consultation. The online tests are self-assessment tools, not diagnoses.",
   },
+  /** Links to /equipment (menu, footer, service pages, /how-it-works). */
+  equipment: {
+    nav: "Our equipment",
+    menuLink: "See the equipment and how it works",
+    serviceLink: "How the device works",
+    teaser: "Want a closer look at the equipment?",
+  },
   common: {
     callUs: "Call us",
     whatsapp: "Message us on WhatsApp",
@@ -56,6 +63,7 @@ export const en: Dictionary = {
     takeTest: "Take the test →",
     playVideo: "Play video",
     videoSoon: "Video coming soon",
+    photoSoon: "Photo coming soon",
     bookOnline: "Book online",
     bookWhatsapp: "Book on WhatsApp",
     whatsappShort: "Message us on WhatsApp",

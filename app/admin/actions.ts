@@ -5,7 +5,20 @@ import { redirect } from "next/navigation";
 import { revalidatePath, updateTag } from "next/cache";
 import { endSession, isAdmin, passwordMatches, startSession } from "@/lib/cms/auth";
 import { CMS_TAG, readCmsFresh, writeCms } from "@/lib/cms/store";
-import { isAcceptedVideoUrl, isServiceSlug, isTestimonialPage, isVideoKey, normalizeCms, type CmsData, type CmsTestimonial } from "@/lib/cms/types";
+import {
+  isAcceptedImageUrl,
+  isAcceptedVideoUrl,
+  isImageKey,
+  isServiceSlug,
+  isTestimonialPage,
+  isVideoKey,
+  normalizeCms,
+  normalizeDeviceText,
+  type CmsData,
+  type CmsTestimonial,
+  type DeviceTextOverride,
+} from "@/lib/cms/types";
+import { isDeviceId } from "@/content/pages/equipment";
 
 /**
  * Every /admin change goes through here. Each action checks the session,
@@ -20,6 +33,7 @@ const ERR = {
   storage: "Salvarea nu este configurată pe server (lipsește baza de date). Anunță persoana care se ocupă de site.",
   generic: "Nu am putut salva. Încearcă din nou peste un minut.",
   video: "Linkul video nu e valid. Folosește un link YouTube, Vimeo sau un fișier .mp4 (care începe cu https://).",
+  image: "Linkul fotografiei nu e valid. Trebuie să înceapă cu https://.",
   name: "Scrie numele.",
   quote: "Scrie textul testimonialului.",
   notFound: "Testimonialul nu mai există (poate a fost șters între timp). Reîncarcă pagina.",
@@ -72,6 +86,33 @@ export async function saveVideo(key: string, url: string): Promise<ActionResult>
   return mutate((d) => {
     if (clean) d.media[key] = clean;
     else delete d.media[key];
+    return d;
+  });
+}
+
+// ── Photos (any IMAGES key in content/media.ts) ─────────────────────────────
+
+/** Sets the photo for one photo place on the site; an empty link goes back to the default. */
+export async function saveImage(key: string, url: string): Promise<ActionResult> {
+  const clean = url.trim();
+  if (!isImageKey(key)) return { ok: false, error: ERR.generic };
+  if (!isAcceptedImageUrl(clean)) return { ok: false, error: ERR.image };
+  return mutate((d) => {
+    if (clean) d.images[key] = clean;
+    else delete d.images[key];
+    return d;
+  });
+}
+
+// ── /aparatura device text ──────────────────────────────────────────────────
+
+/** Saves one device's texts (empty fields keep the site's copy). */
+export async function saveDeviceText(device: string, text: DeviceTextOverride): Promise<ActionResult> {
+  if (!isDeviceId(device)) return { ok: false, error: ERR.generic };
+  const clean = normalizeDeviceText(text);
+  return mutate((d) => {
+    if (Object.keys(clean).length) d.equipment[device] = clean;
+    else delete d.equipment[device];
     return d;
   });
 }

@@ -1,4 +1,4 @@
-import type { VideoKey } from "@/content/media";
+import type { ImageKey, VideoKey } from "@/content/media";
 
 /**
  * Every video place on the site, described for the /admin list: what it is and
@@ -52,6 +52,13 @@ export const VIDEO_SLOTS: Record<VideoKey, VideoSlot> = {
   serviceCes: { label: "Video explicativ CES", where: "Pagina serviciului CES", href: "/servicii/ces" },
   servicePsihoterapie: { label: "Video explicativ Psihoterapie", where: "Pagina serviciului Psihoterapie", href: "/servicii/psihoterapie" },
   servicePsihiatrie: { label: "Video explicativ Psihiatrie", where: "Pagina serviciului Psihiatrie", href: "/servicii/psihiatrie" },
+
+  equipmentBrainmap: { label: "Aparat BrainMap · qEEG — cum funcționează", where: "Pagina Aparatură (secțiunea BrainMap)", href: "/aparatura#brainmap" },
+  equipmentNeurofeedback: { label: "Aparat Neurofeedback — cum funcționează", where: "Pagina Aparatură (secțiunea Neurofeedback)", href: "/aparatura#neurofeedback" },
+  equipmentTavns: { label: "Aparat taVNS — cum funcționează", where: "Pagina Aparatură (secțiunea taVNS)", href: "/aparatura#tavns" },
+  equipmentTpbm: { label: "Aparat tPBM — cum funcționează", where: "Pagina Aparatură (secțiunea tPBM)", href: "/aparatura#tpbm" },
+  equipmentCes: { label: "Aparat CES — cum funcționează", where: "Pagina Aparatură (secțiunea CES)", href: "/aparatura#ces" },
+  equipmentEmsella: { label: "Scaunul EmSella — cum funcționează", where: "Pagina Aparatură (secțiunea EmSella)", href: "/aparatura#emsella" },
 };
 
 /** The /admin "Toate videoclipurile" list, grouped by page. */
@@ -69,4 +76,57 @@ export const VIDEO_GROUPS: Array<{ title: string; keys: VideoKey[] }> = [
     title: "Pagini de servicii",
     keys: ["serviceBrainmap", "serviceNeurofeedback", "serviceEmsella", "serviceTavns", "serviceTpbm", "serviceCes", "servicePsihoterapie", "servicePsihiatrie"],
   },
+  {
+    title: "Pagina Aparatură",
+    keys: ["equipmentBrainmap", "equipmentNeurofeedback", "equipmentTavns", "equipmentTpbm", "equipmentCes", "equipmentEmsella"],
+  },
+];
+
+/**
+ * Every photo place on the site (`content/media.ts` IMAGES), described for the
+ * /admin "Toate fotografiile" list. A full Record, like VIDEO_SLOTS: a new
+ * image key fails the build until it is described here.
+ */
+export type ImageSlot = VideoSlot;
+
+const SERVICE_CARDS = "cardurile de servicii (Acasă și pagina Servicii)";
+
+export const IMAGE_SLOTS: Record<ImageKey, ImageSlot> = {
+  homeHero: { label: "Fotografia mare de sus, prima pagină", where: "Acasă (sus)", href: "/" },
+  helmet: { label: "Casca iMediSync (NeuroFit)", where: "Acasă (secțiunea NeuroFit)", href: "/" },
+  consult: { label: "Consult în cabinet", where: "Acasă (secțiunea de final)", href: "/" },
+  scan: {
+    label: "Harta BrainMap pe laptop",
+    where: "Acasă (Cum începi), Cum funcționează (sus), pagina Servicii (cardul BrainMap), articolul despre BrainMap",
+    href: "/cum-functioneaza",
+  },
+  neurofeedback: { label: "Semnalul EEG pe tabletă", where: `${SERVICE_CARDS}: Neurofeedback`, href: "/servicii" },
+  tavns: { label: "Pacientă cu electrod la ureche (taVNS)", where: `${SERVICE_CARDS}: taVNS`, href: "/servicii" },
+  tpbm: { label: "Ședință tPBM", where: `${SERVICE_CARDS}: tPBM`, href: "/servicii" },
+  portrait: { label: "Femeie privind pe fereastră", where: `${SERVICE_CARDS}: CES, articolul despre anxietate și panică`, href: "/servicii" },
+  emsella: { label: "Scaunul EmSella și consola", where: "Pagina Servicii (cardul EmSella)", href: "/servicii" },
+  consultCouch: { label: "Discuție cu un specialist (canapea)", where: `Echipa (sus), ${SERVICE_CARDS}: Psihoterapie`, href: "/echipa" },
+  consultDesk: { label: "Consult la birou", where: "Pentru copii (sus), Pagina Servicii (cardul Psihiatrie)", href: "/pentru-copii" },
+  consultWarm: { label: "Discuție cu un specialist", where: "Despre noi (sus)", href: "/despre-noi" },
+  sleep: { label: "Om treaz în pat, noaptea", where: "Articolul despre somn", href: "/articole" },
+  heroBrain: { label: "Creierul luminos (landing pages BrainMap)", where: BRAINMAP_LPS, href: "/brainmap" },
+
+  equipmentBrainmap: { label: "Fotografie aparat BrainMap · qEEG", where: "Pagina Aparatură (secțiunea BrainMap)", href: "/aparatura#brainmap" },
+  equipmentNeurofeedback: { label: "Fotografie aparat Neurofeedback", where: "Pagina Aparatură (secțiunea Neurofeedback)", href: "/aparatura#neurofeedback" },
+  equipmentTavns: { label: "Fotografie aparat taVNS", where: "Pagina Aparatură (secțiunea taVNS)", href: "/aparatura#tavns" },
+  equipmentTpbm: { label: "Fotografie casca tPBM", where: "Pagina Aparatură (secțiunea tPBM)", href: "/aparatura#tpbm" },
+  equipmentCes: { label: "Fotografie aparat CES", where: "Pagina Aparatură (secțiunea CES)", href: "/aparatura#ces" },
+  equipmentEmsella: { label: "Fotografie scaunul EmSella", where: "Pagina Aparatură (secțiunea EmSella)", href: "/aparatura#emsella" },
+};
+
+/** The /admin "Toate fotografiile" list, grouped by page. Every key appears once. */
+export const IMAGE_GROUPS: Array<{ title: string; keys: ImageKey[] }> = [
+  {
+    title: "Pagina Aparatură",
+    keys: ["equipmentBrainmap", "equipmentNeurofeedback", "equipmentTavns", "equipmentTpbm", "equipmentCes", "equipmentEmsella"],
+  },
+  { title: "Prima pagină", keys: ["homeHero", "helmet", "consult", "scan"] },
+  { title: "Cardurile de servicii", keys: ["neurofeedback", "tavns", "tpbm", "portrait", "emsella"] },
+  { title: "Sus pe paginile interioare", keys: ["consultWarm", "consultCouch", "consultDesk"] },
+  { title: "Articole și landing pages", keys: ["sleep", "heroBrain"] },
 ];

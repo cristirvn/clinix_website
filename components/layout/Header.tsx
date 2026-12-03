@@ -16,7 +16,9 @@ import { NAV_ABOUT, NAV_MAIN, NAV_SERVICES, isActivePath } from "@/components/la
 
 /** "Cum funcționează" is a dropdown: the visitor picks the service to read about. */
 const HOW_HREF = "/cum-functioneaza";
-const SERVICE_HREFS = [HOW_HREF, ...NAV_SERVICES.map((s) => `/servicii/${s.slug}`)];
+/** The equipment page: a quiet second row under the overview link (desktop panel + mobile sheet). */
+const EQUIPMENT_HREF = "/aparatura";
+const SERVICE_HREFS = [HOW_HREF, EQUIPMENT_HREF, ...NAV_SERVICES.map((s) => `/servicii/${s.slug}`)];
 const NAV_PLAIN = NAV_MAIN.filter((item) => item.href !== HOW_HREF);
 
 /**
@@ -200,7 +202,7 @@ function NavDisclosure({
 
       {/* Invisible bridge so the pointer can travel from the button to the panel without closing it. */}
       <div id={panelId} hidden={!open} className={`absolute top-full pt-4 ${align === "right" ? "right-0" : "-left-6"}`}>
-        <div className={`animate-menu-in overflow-hidden rounded-[var(--radius-media)] bg-surface p-2 text-ink shadow-[var(--shadow-soft)] ring-1 ring-line ${panelClass}`}>
+        <div className={`animate-menu-in overflow-hidden whitespace-normal rounded-[var(--radius-media)] bg-surface p-2 text-ink shadow-[var(--shadow-soft)] ring-1 ring-line ${panelClass}`}>
           {children}
         </div>
       </div>
@@ -217,7 +219,7 @@ function ServicesMenu({ pathname }: { pathname: string }) {
       pathname={pathname}
       active={SERVICE_HREFS.some((h) => isActivePath(pathname, h))}
       align="left"
-      panelClass="w-[36rem]"
+      panelClass="w-[38rem]"
     >
       <p className="px-4 pb-1 pt-3 text-[0.875rem] font-semibold text-ink-soft">{dict.nav.pickService}</p>
       <ul className="grid grid-cols-2 gap-0.5">
@@ -225,7 +227,7 @@ function ServicesMenu({ pathname }: { pathname: string }) {
           const href = `/servicii/${s.slug}`;
           const current = isActivePath(pathname, href);
           return (
-            <li key={s.slug}>
+            <li key={s.slug} className="min-w-0">
               <L
                 href={href}
                 aria-current={current ? "page" : undefined}
@@ -241,14 +243,24 @@ function ServicesMenu({ pathname }: { pathname: string }) {
           );
         })}
       </ul>
-      <L
-        href={HOW_HREF}
-        aria-current={isActivePath(pathname, HOW_HREF) ? "page" : undefined}
-        className="mt-2 flex items-center justify-between gap-3 rounded-[10px] bg-bg-alt px-4 py-3.5 text-[0.95rem] font-semibold text-primary transition hover:bg-line/60"
-      >
-        {dict.nav.howItWorksOverview}
-        <ArrowIcon size={16} />
-      </L>
+      <div className="mt-2 grid grid-cols-2 gap-2">
+        <L
+          href={HOW_HREF}
+          aria-current={isActivePath(pathname, HOW_HREF) ? "page" : undefined}
+          className="flex items-center justify-between gap-3 rounded-[10px] bg-bg-alt px-4 py-3.5 text-[0.95rem] font-semibold text-primary transition hover:bg-line/60"
+        >
+          {dict.nav.howItWorksOverview}
+          <ArrowIcon size={16} className="flex-none" />
+        </L>
+        <L
+          href={EQUIPMENT_HREF}
+          aria-current={isActivePath(pathname, EQUIPMENT_HREF) ? "page" : undefined}
+          className="group flex items-center justify-between gap-3 rounded-[10px] px-4 py-3.5 text-[0.95rem] font-semibold text-ink-soft ring-1 ring-line transition hover:bg-bg-alt hover:text-ink aria-[current=page]:text-ink"
+        >
+          {dict.equipment.menuLink}
+          <ArrowIcon size={16} className="flex-none text-primary transition-transform duration-300 group-hover:translate-x-0.5" />
+        </L>
+      </div>
     </NavDisclosure>
   );
 }
@@ -371,6 +383,15 @@ function MobileMenu({ pathname, open, onOpenChange }: { pathname: string; open: 
             >
               {dict.nav.howItWorksOverview}
               <ArrowIcon size={16} className="flex-none" />
+            </L>
+            <L
+              href={EQUIPMENT_HREF}
+              onClick={close}
+              aria-current={isActivePath(pathname, EQUIPMENT_HREF) ? "page" : undefined}
+              className="press mt-2 flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius)] border border-line px-4 py-3 font-semibold text-ink-soft aria-[current=page]:border-primary aria-[current=page]:text-ink"
+            >
+              {dict.equipment.menuLink}
+              <ArrowIcon size={16} className="flex-none text-primary" />
             </L>
 
             <ul className="mt-4">

@@ -13,6 +13,7 @@ import { getServiceTestimonials } from "@/lib/cms";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbs, faqPage, serviceNodes } from "@/components/seo/schema";
 import { pageMetadata } from "@/components/seo/meta";
+import { deviceHref, isDeviceId } from "@/content/pages/equipment";
 
 /**
  * One page per device / service. Slugs are identical in both languages.
@@ -60,7 +61,7 @@ export default async function ServicePage({ params }: { params: Params }) {
           ]),
         ]}
       />
-      <ServiceHero service={service} />
+      <ServiceHero service={service} deviceLink={isDeviceId(slug) ? { href: deviceHref(slug), label: dict.equipment.serviceLink } : undefined} />
       {/* Psychotherapy: pick a psychotherapist first, then the testimonials (empty frames until the clinic adds some). */}
       {slug === "psihoterapie" && <TherapistsSection locale={locale} />}
       <ServiceTestimonials

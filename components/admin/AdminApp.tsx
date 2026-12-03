@@ -5,6 +5,8 @@ import {
   deleteTestimonial,
   logout,
   moveTestimonial,
+  saveDeviceText,
+  saveImage,
   saveTestimonial,
   saveVideo,
   setTestimonialVisible,
@@ -12,12 +14,22 @@ import {
   type TestimonialInput,
 } from "@/app/admin/actions";
 import { LogoMark } from "@/components/layout/Logo";
-import { isServiceSlug, type CmsData, type CmsTestimonial, type TestimonialPage } from "@/lib/cms/types";
-import { VIDEOS, type VideoKey } from "@/content/media";
-import { VIDEO_GROUPS, VIDEO_SLOTS } from "@/lib/cms/slots";
+import {
+  DEVICE_TEXT_MAX,
+  isServiceSlug,
+  type Bilingual,
+  type CmsData,
+  type CmsTestimonial,
+  type DeviceTextOverride,
+  type TestimonialPage,
+} from "@/lib/cms/types";
+import { IMAGES, VIDEOS, type ImageKey, type VideoKey } from "@/content/media";
+import { DEVICE_TEXT_FIELDS, type DeviceId, type DeviceTextField } from "@/content/pages/equipment";
+import { IMAGE_GROUPS, IMAGE_SLOTS, VIDEO_GROUPS, VIDEO_SLOTS } from "@/lib/cms/slots";
 import { autoPoster, vimeoId, youtubeId } from "@/lib/video";
 import { btn, card, field, hint, label } from "./ui";
 import { VideoUpload, type UploadMode } from "./VideoUpload";
+import { ImageUpload } from "./ImageUpload";
 
 /** A page with its own video + testimonials: a service page or a psychotherapist's page. */
 export interface AdminService {
@@ -34,7 +46,18 @@ export interface AdminService {
   alwaysShown: boolean;
 }
 
-type View = TestimonialPage | "all" | "videos";
+/** A device on /aparatura: its video, its photo and its texts (the site's current copy as `defaults`). */
+export interface AdminDevice {
+  id: DeviceId;
+  name: string;
+  /** Internal path of its section on the site. */
+  href: string;
+  video: VideoKey;
+  image: ImageKey;
+  defaults: Record<"ro" | "en", Record<DeviceTextField, string>>;
+}
+
+type View = TestimonialPage | "all" | "videos" | "images" | "equipment";
 type Toast = { kind: "ok" | "error"; text: string } | null;
 
 /**
@@ -48,12 +71,14 @@ type Toast = { kind: "ok" | "error"; text: string } | null;
 export function AdminApp({
   initial,
   services,
+  devices,
   storage,
   uploadMode,
   loadError,
 }: {
   initial: CmsData;
   services: AdminService[];
+  devices: AdminDevice[];
   storage: "redis" | "file" | "none";
   uploadMode: UploadMode;
   loadError: boolean;
@@ -87,6 +112,10 @@ export function AdminApp({
   const videosSet = Object.keys(data.media).length;
   const onSaveVideo = (key: VideoKey) => (url: string) =>
     run(() => saveVideo(key, url), url ? "Video salvat. Apare acum pe site." : "Video scos de pe site.");
+  const imagesSet = Object.keys(data.images).length;
+  const onSaveImage = (key: ImageKey) => (url: string) =>
+    run(() => saveImage(key, url), url ? "Fotografie salvată. Apare acum pe site." : IMAGES[key].src ? "Am pus înapoi fotografia inițială." : "Fotografie scoasă de pe site.");
+  const devicesTouched = devices.filter((d) => data.media[d.video] || data.images[d.image] || data.equipment[d.id]).length;
   const nameOf = (slug: TestimonialPage) => services.find((s) => s.slug === slug)?.name ?? slug;
   const countFor = (slug: TestimonialPage) => data.testimonials.filter((t) => t.services.includes(slug)).length;
 
@@ -149,7 +178,8 @@ export function AdminApp({
           </h1>
           <p className="mt-1 text-ink-soft">
             „Testimoniale” are toate testimonialele de pe site (prima pagină, pagina Testimoniale, paginile de servicii). Fiecare serviciu și fiecare
-            psihoterapeut are video-ul lui. Landing page-urile sunt la „Toate videoclipurile”.
+            psihoterapeut are video-ul lui. „Pagina Aparatură” are, pentru fiecare aparat, video-ul, fotografia și textele. Landing page-urile sunt
+            la „Toate videoclipurile”, iar orice fotografie de pe site la „Toate fotografiile”.
           </p>
           <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Pagini">
             <Chip active={view === "all"} onClick={() => setView("all")} count={data.testimonials.length}>
@@ -160,8 +190,14 @@ export function AdminApp({
                 {s.name}
               </Chip>
             ))}
+            <Chip active={view === "equipment"} onClick={() => setView("equipment")} count={`${devicesTouched}/${devices.length}`}>
+              Pagina Aparatură
+            </Chip>
             <Chip active={view === "videos"} onClick={() => setView("videos")} count={`${videosSet}/${Object.keys(VIDEOS).length}`}>
               Toate videoclipurile
+            </Chip>
+            <Chip active={view === "images"} onClick={() => setView("images")} count={`${imagesSet}/${Object.keys(IMAGES).length}`}>
+              Toate fotografiile
             </Chip>
           </div>
         </section>
@@ -219,6 +255,96 @@ export function AdminApp({
                 onDelete={(t) => run(() => deleteTestimonial(t.id), "Testimonial șters.")}
               />
             </section>
+          </>
+        ) : view === "equipment" ? (
+          <>
+            <div className="flex flex-wrap items-end justify-between gap-3 border-t border-line pt-6">
+              <div>
+                <h2 className="text-[1.9rem] sm:text-[2.3rem]">Pagina Aparatură</h2>
+                <p className="text-ink-soft">
+                  Pentru fiecare aparat: video-ul, fotografia și textele. Ce lași gol rămâne cum e acum pe site (video și fotografie: „în curând”).
+                </p>
+              </div>
+              <a href="/aparatura" target="_blank" rel="noopener" className={btn.small}>
+                Vezi pagina pe site ↗
+              </a>
+            </div>
+            <nav aria-label="Aparate" className="flex flex-wrap gap-2">
+              {devices.map((d) => (
+                <a key={d.id} href={`#aparat-${d.id}`} className={btn.small}>
+                  {d.name}
+                </a>
+              ))}
+            </nav>
+            {devices.map((d) => (
+              <section key={d.id} id={`aparat-${d.id}`} aria-labelledby={`aparat-${d.id}-t`} className="scroll-mt-24 space-y-4">
+                <h3 id={`aparat-${d.id}-t`} className="pt-4 text-[1.5rem] sm:text-[1.7rem]">
+                  {d.name}
+                </h3>
+                <VideoCard
+                  videoKey={d.video}
+                  title="Video: cum funcționează aparatul"
+                  current={data.media[d.video] ?? ""}
+                  pending={pending}
+                  uploadMode={uploadMode}
+                  onSave={onSaveVideo(d.video)}
+                />
+                <ImageCard
+                  imageKey={d.image}
+                  title="Fotografia aparatului"
+                  current={data.images[d.image] ?? ""}
+                  pending={pending}
+                  uploadMode={uploadMode}
+                  onSave={onSaveImage(d.image)}
+                />
+                <DeviceTextCard
+                  device={d}
+                  current={data.equipment[d.id]}
+                  pending={pending}
+                  onSave={(text) =>
+                    run(
+                      () => saveDeviceText(d.id, text),
+                      Object.keys(text).length ? "Textele sunt salvate. Apar acum pe site." : "Am pus înapoi textele inițiale.",
+                    )
+                  }
+                />
+              </section>
+            ))}
+          </>
+        ) : view === "images" ? (
+          <>
+            <div className="border-t border-line pt-6">
+              <h2 className="text-[1.9rem] sm:text-[2.3rem]">Toate fotografiile</h2>
+              <p className="text-ink-soft">
+                Fiecare loc de pe site unde apare o fotografie, grupat pe pagini. Încarcă o fotografie sau lipește un link: apare pe toate paginile
+                scrise sub titlu.
+              </p>
+              <nav aria-label="Grupuri" className="mt-4 flex flex-wrap gap-2">
+                {IMAGE_GROUPS.map((g, i) => (
+                  <a key={g.title} href={`#foto-${i}`} className={btn.small}>
+                    {g.title}
+                  </a>
+                ))}
+              </nav>
+            </div>
+            {IMAGE_GROUPS.map((g, i) => (
+              <section key={g.title} id={`foto-${i}`} aria-labelledby={`foto-${i}-t`} className="scroll-mt-24 space-y-4">
+                <h3 id={`foto-${i}-t`} className="pt-4 text-[1.5rem] sm:text-[1.7rem]">
+                  {g.title}
+                </h3>
+                {g.keys.map((k) => (
+                  <ImageCard
+                    key={k}
+                    imageKey={k}
+                    title={IMAGE_SLOTS[k].label}
+                    current={data.images[k] ?? ""}
+                    pending={pending}
+                    uploadMode={uploadMode}
+                    onSave={onSaveImage(k)}
+                  />
+                ))}
+              </section>
+            ))}
           </>
         ) : view === "videos" ? (
           <>
@@ -477,6 +603,265 @@ function PlayDot() {
         <path d="M2 1 L21 13 L2 25 Z" fill="currentColor" />
       </svg>
     </span>
+  );
+}
+
+// ── Photos ────────────────────────────────────────────────────────────────────
+
+/** A light preview of a photo link (Unsplash stand-ins are asked for a small size). */
+function previewSrc(url: string): string {
+  return url.startsWith("https://images.unsplash.com/") && !url.includes("?") ? `${url}?auto=format&fit=crop&w=600&q=70` : url;
+}
+
+/** One photo place on the site: its link, where it shows, and what is shown there now. */
+function ImageCard({
+  imageKey,
+  title,
+  current,
+  pending,
+  uploadMode,
+  onSave,
+}: {
+  imageKey: ImageKey;
+  title: string;
+  current: string;
+  pending: boolean;
+  uploadMode: UploadMode;
+  onSave: (url: string) => void;
+}) {
+  const [url, setUrl] = useState(current);
+  const changed = url.trim() !== current;
+  const fallback = IMAGES[imageKey].src;
+  const shown = current || fallback;
+  const slot = IMAGE_SLOTS[imageKey];
+  const id = `i-${imageKey}`;
+
+  return (
+    <section className={card} aria-labelledby={`${id}-title`}>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h3 id={`${id}-title`} className="text-[1.3rem] sm:text-[1.45rem]">
+            {title}
+          </h3>
+          <p className={hint}>Apare pe: {slot.where}</p>
+        </div>
+        <a href={slot.href} target="_blank" rel="noopener" className={`${btn.small} flex-none`}>
+          Vezi pe site ↗
+        </a>
+      </div>
+
+      <div className="mt-5 grid gap-6 md:grid-cols-[1fr_16rem]">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            onSave(url.trim());
+          }}
+        >
+          <ImageUpload
+            mode={uploadMode}
+            disabled={pending}
+            onUploaded={(u) => {
+              setUrl(u);
+              onSave(u);
+            }}
+          />
+          <label htmlFor={`${id}-url`} className={`${label} mt-4`}>
+            {uploadMode === "none" ? "Link fotografie" : "Sau lipește un link către fotografie"}
+          </label>
+          <input
+            id={`${id}-url`}
+            type="url"
+            inputMode="url"
+            placeholder="https://…"
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            className={field}
+          />
+          <p className={hint}>Cel mai bine arată o fotografie pe orizontală, clară și luminoasă. O micșorăm automat la încărcare.</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button type="submit" className={btn.primary} disabled={pending || !changed}>
+              {pending ? "Se salvează…" : "Salvează fotografia"}
+            </button>
+            {current && (
+              <button
+                type="button"
+                className={btn.outline}
+                disabled={pending}
+                onClick={() => {
+                  setUrl("");
+                  onSave("");
+                }}
+              >
+                {fallback ? "Revino la fotografia inițială" : "Scoate fotografia"}
+              </button>
+            )}
+          </div>
+        </form>
+        <div>
+          <p className={label}>Acum pe site</p>
+          <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[12px] bg-bg-alt text-sm text-ink-soft ring-1 ring-line">
+            {shown ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={previewSrc(shown)} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            ) : (
+              "Fără fotografie"
+            )}
+          </div>
+          <p className={hint}>
+            {current ? "Fotografie pusă din panou." : fallback ? "Fotografia inițială a site-ului." : "Încă nu e fotografie: pagina arată „Fotografie în curând”."}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── /aparatura texts ──────────────────────────────────────────────────────────
+
+const DEVICE_FIELDS: Record<DeviceTextField, { label: string; rows: number; help?: string }> = {
+  tagline: { label: "Ce este, într-un rând", rows: 2 },
+  intro: { label: "Cum funcționează (descrierea)", rows: 4 },
+  steps: { label: "Pașii unei ședințe", rows: 5, help: "Câte un pas pe fiecare rând (3–4 pași, maxim 6)." },
+  feel: { label: "Ce simți în timpul ședinței", rows: 3 },
+  duration: { label: "Cât durează", rows: 1 },
+  model: { label: "Aparatul folosit (marcă și model)", rows: 1 },
+};
+
+type DeviceTexts = Record<DeviceTextField, Bilingual>;
+
+const toTexts = (o: DeviceTextOverride | undefined): DeviceTexts =>
+  Object.fromEntries(DEVICE_TEXT_FIELDS.map((f) => [f, { ro: o?.[f]?.ro ?? "", en: o?.[f]?.en ?? "" }])) as DeviceTexts;
+
+/** Only the filled-in fields (what gets saved). */
+const toOverride = (t: DeviceTexts): DeviceTextOverride =>
+  Object.fromEntries(
+    DEVICE_TEXT_FIELDS.flatMap((f) => {
+      const b = { ro: t[f].ro.trim(), en: t[f].en.trim() };
+      return b.ro || b.en ? [[f, b]] : [];
+    }),
+  );
+
+/**
+ * A device's texts on /aparatura, per language. Every field starts empty =
+ * the site keeps its current text (shown in grey); "Pornește de la textul de
+ * acum" copies it in for a small correction.
+ */
+function DeviceTextCard({
+  device,
+  current,
+  pending,
+  onSave,
+}: {
+  device: AdminDevice;
+  current: DeviceTextOverride | undefined;
+  pending: boolean;
+  onSave: (text: DeviceTextOverride) => void;
+}) {
+  const [texts, setTexts] = useState(() => toTexts(current));
+  const [lang, setLang] = useState<"ro" | "en">("ro");
+  const saved = JSON.stringify(toOverride(toTexts(current)));
+  const changed = JSON.stringify(toOverride(texts)) !== saved;
+  const hasOverride = saved !== "{}";
+  const id = `t-${device.id}`;
+  const set = (f: DeviceTextField, v: string) => setTexts((prev) => ({ ...prev, [f]: { ...prev[f], [lang]: v } }));
+
+  return (
+    <section className={card} aria-labelledby={`${id}-title`}>
+      <h3 id={`${id}-title`} className="text-[1.3rem] sm:text-[1.45rem]">
+        Textele aparatului
+      </h3>
+      <p className={hint}>Câmp gol = rămâne textul de acum de pe site (scris cu gri). Scrie doar ce vrei să schimbi.</p>
+
+      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Limba">
+        {(
+          [
+            ["ro", "Română (site-ul .ro)"],
+            ["en", "Engleză (site-ul .co.uk)"],
+          ] as const
+        ).map(([k, text]) => (
+          <button
+            key={k}
+            type="button"
+            aria-pressed={lang === k}
+            onClick={() => setLang(k)}
+            className={`inline-flex min-h-11 items-center rounded-full px-4 text-[0.95rem] font-semibold transition ${
+              lang === k ? "bg-primary text-on-primary" : "bg-surface text-ink ring-1 ring-line hover:ring-ink/40"
+            }`}
+          >
+            {text}
+          </button>
+        ))}
+      </div>
+
+      <form
+        className="mt-5 space-y-5"
+        onSubmit={(e) => {
+          e.preventDefault();
+          onSave(toOverride(texts));
+        }}
+      >
+        {DEVICE_TEXT_FIELDS.map((f) => {
+          const meta = DEVICE_FIELDS[f];
+          const value = texts[f][lang];
+          const fallback = device.defaults[lang][f];
+          const fid = `${id}-${f}-${lang}`;
+          return (
+            <div key={f}>
+              <label htmlFor={fid} className={label}>
+                {meta.label}
+              </label>
+              {meta.rows === 1 ? (
+                <input
+                  id={fid}
+                  value={value}
+                  maxLength={DEVICE_TEXT_MAX[f]}
+                  placeholder={fallback}
+                  onChange={(e) => set(f, e.target.value)}
+                  className={field}
+                />
+              ) : (
+                <textarea
+                  id={fid}
+                  value={value}
+                  rows={meta.rows}
+                  maxLength={DEVICE_TEXT_MAX[f]}
+                  placeholder={fallback}
+                  onChange={(e) => set(f, e.target.value)}
+                  className={field}
+                />
+              )}
+              <div className="flex flex-wrap items-center gap-x-4">
+                {meta.help && <p className={hint}>{meta.help}</p>}
+                {!value && fallback && (
+                  <button type="button" className="mt-1.5 min-h-10 text-[0.9rem] font-semibold text-primary underline underline-offset-4" onClick={() => set(f, fallback)}>
+                    Pornește de la textul de acum
+                  </button>
+                )}
+              </div>
+            </div>
+          );
+        })}
+
+        <div className="flex flex-wrap gap-2 border-t border-line pt-5">
+          <button type="submit" className={btn.primary} disabled={pending || !changed}>
+            {pending ? "Se salvează…" : "Salvează textele"}
+          </button>
+          {hasOverride && (
+            <button
+              type="button"
+              className={btn.outline}
+              disabled={pending}
+              onClick={() => {
+                setTexts(toTexts(undefined));
+                onSave({});
+              }}
+            >
+              Revino la textele inițiale
+            </button>
+          )}
+        </div>
+      </form>
+    </section>
   );
 }
 
