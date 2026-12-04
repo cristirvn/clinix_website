@@ -60,7 +60,7 @@ export function Header() {
       <div
         className={`flex items-center justify-between gap-4 border transition-[margin,height,padding,background-color,border-color,box-shadow,border-radius,max-width] duration-500 ease-[var(--ease-out)] xl:gap-3 ${
           scrolled
-            ? "mx-2 mt-2 h-[calc(var(--header-h)-1rem)] max-w-[calc(80rem-1rem)] rounded-full border-line bg-bg/80 pl-4 pr-1.5 shadow-[var(--shadow-float)] backdrop-blur-xl backdrop-saturate-150 sm:mx-3 sm:pl-6 sm:pr-2 xl:mx-auto"
+            ? "mx-2 mt-2 h-[calc(var(--header-h)-1rem)] max-w-[calc(80rem-1rem)] rounded-full border-line bg-bg/95 pl-4 pr-1.5 shadow-[var(--shadow-float)] lg:bg-bg/80 lg:backdrop-blur-xl lg:backdrop-saturate-150 sm:mx-3 sm:pl-6 sm:pr-2 xl:mx-auto"
             : "mx-auto h-full max-w-7xl rounded-none border-transparent px-5 sm:px-8"
         }`}
       >
@@ -312,7 +312,8 @@ function AboutMenu({ pathname }: { pathname: string }) {
 /**
  * Menu for phones, tablets and small laptops: a bottom sheet (Vaul) that
  * rises from the thumb's side of the screen. The services are big two-column
- * tiles, the other pages big rows, the three ways to reach us at the foot.
+ * tiles, the other pages big rows. The three ways to reach us sit at the top
+ * (client, Dec 2026); the overview and equipment links close the list.
  * Drag down, tap outside or Esc to close; focus is trapped while open.
  */
 function MobileMenu({ pathname, open, onOpenChange }: { pathname: string; open: boolean; onOpenChange: (open: boolean) => void }) {
@@ -354,7 +355,23 @@ function MobileMenu({ pathname, open, onOpenChange }: { pathname: string; open: 
             </Drawer.Close>
           </div>
 
-          <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4 sm:px-8" aria-label={dict.nav.menu}>
+          <div className="flex-none space-y-2.5 border-b border-line bg-bg px-5 pb-4 pt-2 sm:px-8">
+            <L href="/brainmap" onClick={close} className={buttonClass("cta", "lg", "btn-shine w-full")}>
+              {dict.nav.cta}
+              <ArrowIcon />
+            </L>
+            <div className="grid grid-cols-2 gap-2.5">
+              <a href={CLINIC.phoneHref} className={buttonClass("outline", "md", "w-full !px-3 text-primary")}>
+                <PhoneIcon size={19} />
+                {dict.common.callUs}
+              </a>
+              <a href={CLINIC.whatsappHref} target="_blank" rel="noopener noreferrer" className={buttonClass("outline", "md", "w-full !px-3 text-primary")}>
+                <WhatsAppIcon size={20} />
+                WhatsApp
+              </a>
+            </div>
+          </div>
+          <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:px-8" aria-label={dict.nav.menu}>
             <p className="pb-3 pt-3 text-[0.95rem] text-ink-soft">{dict.nav.pickService}</p>
             <ul className="grid grid-cols-2 gap-2">
               {NAV_SERVICES.map((s) => {
@@ -375,25 +392,6 @@ function MobileMenu({ pathname, open, onOpenChange }: { pathname: string; open: 
                 );
               })}
             </ul>
-            <L
-              href={HOW_HREF}
-              onClick={close}
-              aria-current={isActivePath(pathname, HOW_HREF) ? "page" : undefined}
-              className="press mt-2 flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius)] bg-bg-alt px-4 py-3 font-semibold text-primary"
-            >
-              {dict.nav.howItWorksOverview}
-              <ArrowIcon size={16} className="flex-none" />
-            </L>
-            <L
-              href={EQUIPMENT_HREF}
-              onClick={close}
-              aria-current={isActivePath(pathname, EQUIPMENT_HREF) ? "page" : undefined}
-              className="press mt-2 flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius)] border border-line px-4 py-3 font-semibold text-ink-soft aria-[current=page]:border-primary aria-[current=page]:text-ink"
-            >
-              {dict.equipment.menuLink}
-              <ArrowIcon size={16} className="flex-none text-primary" />
-            </L>
-
             <ul className="mt-4">
               {NAV_PLAIN.map((item) => (
                 <li key={item.key}>
@@ -430,24 +428,25 @@ function MobileMenu({ pathname, open, onOpenChange }: { pathname: string; open: 
                 </ul>
               </li>
             </ul>
-          </nav>
-
-          <div className="flex-none space-y-2.5 border-t border-line bg-bg px-5 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 sm:px-8">
-            <L href="/brainmap" onClick={close} className={buttonClass("cta", "lg", "btn-shine w-full")}>
-              {dict.nav.cta}
-              <ArrowIcon />
+            <L
+              href={EQUIPMENT_HREF}
+              onClick={close}
+              aria-current={isActivePath(pathname, EQUIPMENT_HREF) ? "page" : undefined}
+              className="press mt-5 flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius)] border border-line px-4 py-3 font-semibold text-ink-soft aria-[current=page]:border-primary aria-[current=page]:text-ink"
+            >
+              {dict.equipment.menuLink}
+              <ArrowIcon size={16} className="flex-none text-primary" />
             </L>
-            <div className="grid grid-cols-2 gap-2.5">
-              <a href={CLINIC.phoneHref} className={buttonClass("outline", "md", "w-full !px-3 text-primary")}>
-                <PhoneIcon size={19} />
-                {dict.common.callUs}
-              </a>
-              <a href={CLINIC.whatsappHref} target="_blank" rel="noopener noreferrer" className={buttonClass("outline", "md", "w-full !px-3 text-primary")}>
-                <WhatsAppIcon size={20} />
-                WhatsApp
-              </a>
-            </div>
-          </div>
+            <L
+              href={HOW_HREF}
+              onClick={close}
+              aria-current={isActivePath(pathname, HOW_HREF) ? "page" : undefined}
+              className="press mt-2 flex min-h-12 items-center justify-between gap-3 rounded-[var(--radius)] bg-bg-alt px-4 py-3 font-semibold text-primary"
+            >
+              {dict.nav.howItWorksOverview}
+              <ArrowIcon size={16} className="flex-none" />
+            </L>
+          </nav>
         </Drawer.Content>
       </Drawer.Portal>
     </Drawer.Root>

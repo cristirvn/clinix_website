@@ -39,7 +39,7 @@ export function EquipmentIndex({ items, label }: { items: Item[]; label: string 
   }, [active]);
 
   return (
-    <nav aria-label={label} className="sticky top-[var(--header-h)] z-30 border-y border-line bg-bg/85 backdrop-blur-xl backdrop-saturate-150">
+    <nav aria-label={label} className="sticky top-[var(--header-h)] z-30 border-y border-line bg-bg/95 lg:bg-bg/85 lg:backdrop-blur-xl lg:backdrop-saturate-150">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <ul ref={rail} className="rail relative py-3 lg:justify-center">
           {items.map((item) => {

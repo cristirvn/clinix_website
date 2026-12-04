@@ -42,9 +42,9 @@ export interface DeviceCopy {
   kind: string;
   /** One line: what it is. */
   tagline: string;
-  /** How it works, in general terms (2–3 short sentences). */
+  /** How it works, in one or two short sentences (client, Dec 2026: keep it short — the service page has the rest). */
   intro: string;
-  /** 3–4 short steps of a session, one sentence each. */
+  /** 3 short steps of a session, a few words each. */
   steps: string[];
   /** What you feel during the session. */
   feel: string;

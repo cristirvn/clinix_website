@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import { L } from "@/components/ui/L";
 import { buttonClass } from "@/components/ui/primitives";
 import { ChatIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { usePathname } from "next/navigation";
 import { useLocale } from "@/components/layout/LocaleProvider";
+import { internalizePath } from "@/lib/i18n";
 import { CLINIC } from "@/lib/site";
 
 /** Fired to open the assistant from anywhere (the chat widget listens for it). */
@@ -12,7 +14,8 @@ export const OPEN_CHAT_EVENT = "ec:open-chat";
 
 /**
  * Phone action bar (under 768px), like a native app's bottom bar: call,
- * WhatsApp, the main action, the assistant — all within the thumb's reach.
+ * WhatsApp, the main action (the equipment page — see how the devices work;
+ * on that page itself, BrainMap), the assistant — all within the thumb's reach.
  * It floats up once the visitor scrolls past the first screen (the hero
  * already shows the same action) and respects the home-indicator inset.
  * `data-sticky-cta` makes the page leave room for it (app/globals.css).
@@ -20,6 +23,8 @@ export const OPEN_CHAT_EVENT = "ec:open-chat";
 export function MobileDock() {
   const { dict } = useLocale();
   const [shown, setShown] = useState(false);
+  const onEquipment = internalizePath(usePathname() ?? "/") === "/aparatura";
+  const main = onEquipment ? { href: "/brainmap", label: dict.nav.cta } : { href: "/aparatura", label: dict.equipment.dock };
 
   useEffect(() => {
     const onScroll = () => setShown(window.scrollY > window.innerHeight * 0.55);
@@ -40,7 +45,7 @@ export function MobileDock() {
     >
       <nav
         aria-label={dict.nav.cta}
-        className="mx-auto flex max-w-md items-center gap-1.5 rounded-full max-[400px]:gap-1 border border-line bg-bg/85 p-1.5 shadow-[var(--shadow-float)] backdrop-blur-xl backdrop-saturate-150"
+        className="mx-auto flex max-w-md items-center gap-1.5 rounded-full max-[400px]:gap-1 border border-line bg-bg/95 p-1.5 shadow-[var(--shadow-float)]"
       >
         <a href={CLINIC.phoneHref} aria-label={`${dict.common.callUs}: ${CLINIC.phone}`} className={icon}>
           <PhoneIcon size={20} />
@@ -48,9 +53,9 @@ export function MobileDock() {
         <a href={CLINIC.whatsappHref} target="_blank" rel="noopener noreferrer" aria-label={dict.common.whatsapp} className={`${icon} !text-success`}>
           <WhatsAppIcon size={22} />
         </a>
-        <L href="/brainmap" tabIndex={shown ? undefined : -1} className={buttonClass("cta", "md", "btn-shine !min-h-[2.85rem] min-w-0 flex-1 !px-3 !py-1 text-[1.02rem] max-[400px]:!px-2")}>
+        <L href={main.href} tabIndex={shown ? undefined : -1} className={buttonClass("cta", "md", "btn-shine !min-h-[2.85rem] min-w-0 flex-1 !px-3 !py-1 text-[1.02rem] max-[400px]:!px-2")}>
           {/* Never cut the label off: on the narrowest phones it may wrap to two lines. */}
-          <span className="text-center leading-[1.1] [text-wrap:balance]">{dict.nav.cta}</span>
+          <span className="text-center leading-[1.1] [text-wrap:balance]">{main.label}</span>
         </L>
         <button
           type="button"

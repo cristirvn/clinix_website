@@ -75,7 +75,7 @@ function ServiceCard({ service, featured, badge, more, locale }: { service: Serv
         {featured ? <span className="media-chip">{badge}</span> : <span />}
         <span
           aria-hidden="true"
-          className="flex h-11 w-11 flex-none items-center justify-center rounded-full border border-white/30 bg-dark/30 backdrop-blur-md transition-[background-color,border-color,color] duration-300 group-hover:border-transparent group-hover:bg-cta group-hover:text-on-cta"
+          className="flex h-11 w-11 flex-none items-center justify-center rounded-full border border-white/30 bg-dark/55 lg:bg-dark/30 lg:backdrop-blur-md transition-[background-color,border-color,color] duration-300 group-hover:border-transparent group-hover:bg-cta group-hover:text-on-cta"
         >
           <ArrowIcon size={17} className="-rotate-45 transition-transform duration-500 group-hover:rotate-0" />
         </span>

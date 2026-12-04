@@ -53,6 +53,8 @@ export const ro = {
     menuLink: "Vezi aparatele și cum lucrează",
     serviceLink: "Cum funcționează aparatul",
     teaser: "Vrei să vezi aparatele de aproape?",
+    /** Main button of the phone action bar (MobileDock). */
+    dock: "Vezi aparatele",
   },
   common: {
     callUs: "Sună-ne",

@@ -576,6 +576,8 @@
   }
   .eeg-scroll {
     animation: eeg-scroll 14s linear infinite;
+    /* Own compositor layer: the line slides without repainting the band. */
+    will-change: transform;
   }
 
   /* Headline words settle in one after another, out of a soft blur. */
@@ -890,11 +892,16 @@
   .reveal {
     opacity: 0;
     transform: translateY(22px);
-    filter: blur(6px);
     transition:
       opacity 0.8s var(--ease-out),
       transform 0.8s var(--ease-out),
       filter 0.8s var(--ease-out);
+  }
+  /* The soft blur only where there is power to spare (a blur filter on big blocks stutters phones). */
+  @media (min-width: 1024px) {
+    .reveal {
+      filter: blur(6px);
+    }
   }
   .reveal.is-in {
     opacity: 1;
@@ -1266,5 +1273,37 @@ html:has(.nf-page) .site-loader {
       animation-timeline: view();
       animation-range: entry 30% cover 60%;
     }
+  }
+}
+
+/*
+ * PHONES & TABLETS (< 1024px): smooth scrolling first (client, Dec 2026).
+ * Blending and live blur are the costly parts on mobile GPUs: every frame of
+ * the scroll (and of the EEG line underneath) re-composites them. Below
+ * 1024px: no film grain, no border beam, and the frosted panels become
+ * near-opaque fills — the look stays, the work goes.
+ */
+@media (max-width: 1023.98px) {
+  .grain::after,
+  .beam {
+    display: none;
+  }
+  .liquid-glass,
+  .lg-smoke,
+  .media-chip,
+  .lg-clear {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .liquid-glass,
+  .lg-smoke {
+    background: color-mix(in srgb, var(--dark) 82%, transparent);
+  }
+  .media-chip {
+    background: color-mix(in srgb, var(--dark) 78%, transparent);
+  }
+  /* The colour grade is a per-photo filter: skip it on phones (NeuroFit keeps its warm tone). */
+  .photo-grade:not(.nf-photo) {
+    filter: none;
   }
 }

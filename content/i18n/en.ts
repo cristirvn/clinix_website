@@ -51,6 +51,8 @@ export const en: Dictionary = {
     menuLink: "See the equipment and how it works",
     serviceLink: "How the device works",
     teaser: "Want a closer look at the equipment?",
+    /** Main button of the phone action bar (MobileDock). */
+    dock: "See the equipment",
   },
   common: {
     callUs: "Call us",
