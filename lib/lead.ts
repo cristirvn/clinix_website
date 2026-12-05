@@ -55,3 +55,15 @@ function trackLead(form: string) {
   if (ads && label) w.gtag?.("event", "conversion", { send_to: `${ads}/${label}` });
   w.fbq?.("track", "Lead", { content_name: form });
 }
+
+/**
+ * After a successful submit the form is swapped for a shorter confirmation.
+ * Centre it on screen (clear of the sticky header) and focus it, so the
+ * visitor sees it instead of being left further down the page.
+ */
+export function showDone(el: HTMLElement | null): void {
+  if (!el) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+  el.focus({ preventScroll: true });
+}

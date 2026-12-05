@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { ConsentCheckbox, Honeypot, SubmitError, TextField } from "@/components/forms/fields";
 import { buttonClass } from "@/components/ui/primitives";
 import { useLocale } from "@/components/layout/LocaleProvider";
-import { submitLead } from "@/lib/lead";
+import { showDone, submitLead } from "@/lib/lead";
 import { isPlausiblePhone, isValidEmailShape } from "@/lib/contact-validation";
 import { CLINIC } from "@/lib/site";
 import type { NeuroFitContent } from "@/content/neurofit";
@@ -26,6 +26,7 @@ export function NeuroFitForm({ copy }: { copy: NeuroFitContent["book"] }) {
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const doneRef = useRef<HTMLDivElement>(null);
 
   function validate(): Errors {
     const e: Errors = {};
@@ -56,11 +57,14 @@ export function NeuroFitForm({ copy }: { copy: NeuroFitContent["book"] }) {
       website,
     });
     setStatus(ok ? "done" : "error");
+    // The confirmation is shorter than the form: bring it into view (and focus
+    // it for screen readers) instead of leaving the visitor at the footer.
+    if (ok) requestAnimationFrame(() => showDone(doneRef.current));
   }
 
   if (status === "done") {
     return (
-      <div role="status" aria-live="polite" className="py-8 text-center">
+      <div ref={doneRef} tabIndex={-1} role="status" aria-live="polite" className="py-8 text-center focus:outline-none">
         <span aria-hidden="true" className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent text-2xl font-bold text-on-accent">
           ✓
         </span>
