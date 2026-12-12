@@ -33,7 +33,7 @@ export const ro = {
   },
   footer: {
     tagline: "Longevity. Wellness. Neuro.",
-    description: "Wellness și longevitate pentru creier, în București. Măsurăm înainte să recomandăm.",
+    description: "Wellness și longevitate pentru creier. Măsurăm înainte să recomandăm.",
     clinic: "Clinica",
     freeTests: "Teste gratuite",
     contact: "Contact",
@@ -93,9 +93,23 @@ export const ro = {
     error: "Nu am putut trimite formularul. Încearcă din nou sau sună-ne la",
     privacyNote: "Datele tale rămân confidențiale și nu primești spam de la noi.",
   },
+  /** Clinic location: header selector, first-visit chooser, on-page switch (lib/locations.ts). */
+  location: {
+    label: "Clinica",
+    choose: "Alege clinica",
+    menuTitle: "Alege clinica",
+    gateTitle: "Alege clinica",
+    gateText: "Îți arătăm echipa și prețurile clinicii la care vii. Poți schimba oricând, din meniul de sus.",
+    suggested: "Cea mai aproape de tine",
+    seemsIn: "Se pare că ești în {country}.",
+    later: "Aleg mai târziu",
+    close: "Închide",
+    pageSwitch: "Clinica",
+    choosePage: "Alege clinica pentru care vrei să vezi pagina.",
+  },
   loader: {
     left: "Neuroștiință aplicată",
-    right: "București · România",
+    right: "București · Londra",
   },
   cookies: {
     title: "Folosim cookie-uri",

@@ -3,7 +3,7 @@ import { alternatesFor, type Locale } from "@/lib/i18n";
 import { about as ro } from "@/content/pages/ro/about";
 import { about as en } from "@/content/pages/en/about";
 import { CtaBand, PageHero } from "@/components/pages/shared";
-import { ClinicSpace, Differentiators, Mission, RecommendedBy, Testimonials } from "@/components/pages/about";
+import { ClinicSpace, Differentiators, Mission, Testimonials } from "@/components/pages/about";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -25,7 +25,6 @@ export default async function AboutPage({ params }: Props) {
       <Differentiators content={c.different} />
       <ClinicSpace content={c.space} />
       <Testimonials content={c.testimonials} />
-      <RecommendedBy content={c.recommended} />
       <CtaBand content={c.cta} />
     </>
   );

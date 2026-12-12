@@ -5,7 +5,7 @@ export const CAREERS_RO: CareersContent = {
   seo: {
     title: "Cariere",
     description:
-      "Lucrează cu noi la Emmanuel CliniX, clinică de neuroștiință aplicată din București. Posturi deschise și cum ne trimiți CV-ul.",
+      "Lucrează cu noi la Emmanuel CliniX, clinică de neuroștiință aplicată. Posturi deschise și cum ne trimiți CV-ul.",
   },
   hero: {
     eyebrow: "Cariere",

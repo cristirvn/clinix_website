@@ -1,3 +1,4 @@
+import { ContactLink, ContactPhone } from "@/components/layout/Location";
 import { ButtonLink, Container, TickIcon, buttonClass, keepHyphenated } from "@/components/ui/primitives";
 import { Photo } from "@/components/ui/Photo";
 import { BlurWords } from "@/components/ui/BlurWords";
@@ -6,7 +7,6 @@ import { ArrowIcon, PhoneIcon } from "@/components/ui/icons";
 import { EegLive } from "@/components/home/EegTrace";
 import type { HomeContent } from "@/content/pages/home";
 import type { Locale } from "@/lib/i18n";
-import { CLINIC } from "@/lib/site";
 
 /**
  * Section 1 — the promise. An inset, rounded navy panel lit from inside (two
@@ -47,10 +47,13 @@ export function HomeHero({ hero, locale }: { hero: HomeContent["hero"]; locale: 
                 {hero.cta}
                 <ArrowIcon />
               </ButtonLink>
-              <a href={CLINIC.phoneHref} aria-label={`${hero.phoneLabel}: ${CLINIC.phone}`} className={buttonClass("outline", "lg", "w-full !px-7 sm:w-auto")}>
+              <ContactLink kind="phone" className={buttonClass("outline", "lg", "w-full !px-7 sm:w-auto")}>
                 <PhoneIcon size={19} className="text-accent" />
-                <span className="whitespace-nowrap tabular-nums">{CLINIC.phone}</span>
-              </a>
+                <span className="sr-only">{hero.phoneLabel}: </span>
+                <span className="whitespace-nowrap tabular-nums">
+                  <ContactPhone />
+                </span>
+              </ContactLink>
             </div>
 
             {/* Phones/tablets: in the flow, under the buttons. From 1024px: the right half of the panel. */}

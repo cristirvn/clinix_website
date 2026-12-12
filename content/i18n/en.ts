@@ -31,7 +31,7 @@ export const en: Dictionary = {
   },
   footer: {
     tagline: "Longevity. Wellness. Neuro.",
-    description: "Brain wellness and longevity, in Bucharest. We measure before we recommend.",
+    description: "Brain wellness and longevity. We measure before we recommend.",
     clinic: "Clinic",
     freeTests: "Free tests",
     contact: "Contact",
@@ -91,9 +91,23 @@ export const en: Dictionary = {
     error: "We couldn't send the form. Please try again or call us on",
     privacyNote: "Your details stay confidential and you won’t get any spam from us.",
   },
+  /** Clinic location: header selector, first-visit chooser, on-page switch (lib/locations.ts). */
+  location: {
+    label: "Clinic",
+    choose: "Choose clinic",
+    menuTitle: "Choose your clinic",
+    gateTitle: "Choose your clinic",
+    gateText: "We’ll show you the team and the prices of the clinic you visit. You can change it at any time from the menu at the top.",
+    suggested: "Closest to you",
+    seemsIn: "It looks like you’re in {country}.",
+    later: "I’ll choose later",
+    close: "Close",
+    pageSwitch: "Clinic",
+    choosePage: "Choose the clinic you want to see this page for.",
+  },
   loader: {
     left: "Applied neuroscience",
-    right: "Bucharest · Romania",
+    right: "Bucharest · London",
   },
   cookies: {
     title: "We use cookies",

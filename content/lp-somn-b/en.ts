@@ -130,7 +130,7 @@ export const lpSomnBEn: LpSomnBContent = {
       title: "Who BrainMap is NOT for",
       items: [
         "Don't apply if you're only after a prescription for sleeping pills — we don't prescribe treatment without an assessment.",
-        "Don't apply if you can't come in for a 20-minute assessment at our clinic in Bucharest.",
+        "Don't apply if you can't come in for a 20-minute assessment at our clinic.",
         "Don't apply if you're not willing to follow a plan for at least 4–6 weeks — real change takes time.",
         "Don't apply if you only want an opinion and don't plan to act on it.",
         "Don't apply if the cost of the assessment is a problem right now — better to wait for the right moment.",

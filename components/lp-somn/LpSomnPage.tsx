@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { Section, SectionHead, Eyebrow, CheckItem, Card, buttonClass, HeroPanel, keepHyphenated } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
+import { L } from "@/components/ui/L";
+import { ArrowIcon } from "@/components/ui/icons";
 import { VideoPlayer } from "@/components/ui/VideoPlayer";
 import { FunnelFooter } from "@/components/layout/FunnelChrome";
 import { RelatedArticles } from "@/components/pages/RelatedArticles";
@@ -187,9 +189,12 @@ export function LpSomnPage({ c, locale }: { c: LpSomnContent; locale: Locale }) 
           </ul>
         </Reveal>
         <Reveal>
-          <div className="mt-10 rounded-[var(--radius)] bg-dark p-8 text-center text-on-dark sm:p-10">
-            <p className="text-base text-on-dark-soft">{c.includes.priceLabel}</p>
-            <p className="mt-3 font-display text-5xl sm:text-6xl">{c.includes.price}</p>
+          <div data-tone="dark" className="mt-10 flex flex-col items-center gap-3 rounded-[var(--radius)] bg-dark p-8 text-center text-on-dark sm:p-10">
+            <p className="text-lg text-on-dark-soft">{c.includes.priceLabel}</p>
+            <L href="/tarife" className="link-draw inline-flex min-h-11 items-center gap-2 font-semibold text-on-dark">
+              {c.includes.priceLink}
+              <ArrowIcon size={18} />
+            </L>
           </div>
           <p className="mt-5 text-center text-base text-ink-soft">{c.includes.note}</p>
         </Reveal>

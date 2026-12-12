@@ -6,6 +6,8 @@ import { SERVICE_SLUGS } from "@/content/services";
 import { articleSlugs, getArticle } from "@/content/articles";
 import { BRAINMAP_LP_SLUGS } from "@/content/lps";
 import { THERAPIST_SLUGS } from "@/content/therapists";
+import { TEAM_PROFILE_IDS } from "@/content/team";
+import { LOCATIONS } from "@/lib/locations";
 
 /**
  * `/sitemap.xml` — one per domain: emmanuelclinix.ro lists the Romanian URLs,
@@ -27,12 +29,10 @@ const STATIC_PAGES: Array<{ path: string; priority: number; changeFrequency: "we
   { path: "/afectiuni-tratate", priority: 0.8, changeFrequency: "monthly" },
   { path: "/cum-functioneaza", priority: 0.7, changeFrequency: "monthly" },
   { path: "/aparatura", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/tarife", priority: 0.7, changeFrequency: "monthly" },
   { path: "/pentru-copii", priority: 0.7, changeFrequency: "monthly" },
   { path: "/chestionare", priority: 0.7, changeFrequency: "monthly" },
   { path: "/evaluare", priority: 0.6, changeFrequency: "monthly" },
   { path: "/despre-noi", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/echipa", priority: 0.6, changeFrequency: "monthly" },
   { path: "/testimoniale", priority: 0.6, changeFrequency: "monthly" },
   { path: "/articole", priority: 0.6, changeFrequency: "weekly" },
   { path: "/contact", priority: 0.6, changeFrequency: "monthly" },
@@ -69,6 +69,12 @@ function sitemapPaths(locale: Locale) {
     ...SERVICE_SLUGS.map((s) => ({ path: `/servicii/${s}`, priority: 0.8, changeFrequency: "monthly" as const, lastModified: undefined })),
     ...BRAINMAP_LP_SLUGS.map((s) => ({ path: `/lp/${s}`, priority: 0.7, changeFrequency: "monthly" as const, lastModified: undefined })),
     ...THERAPIST_SLUGS.map((s) => ({ path: `/psihoterapeut/${s}`, priority: 0.7, changeFrequency: "monthly" as const, lastModified: undefined })),
+    // One team page and one price list per clinic (`/echipa` and `/tarife` alone are "pick a clinic" pages, noindex).
+    ...LOCATIONS.flatMap((l) => [
+      { path: `/${l}/tarife`, priority: 0.7, changeFrequency: "monthly" as const, lastModified: undefined },
+      { path: `/${l}/echipa`, priority: 0.6, changeFrequency: "monthly" as const, lastModified: undefined },
+    ]),
+    ...TEAM_PROFILE_IDS.map((s) => ({ path: `/echipa/${s}`, priority: 0.5, changeFrequency: "monthly" as const, lastModified: undefined })),
     ...QUIZ_SLUGS.map((s) => ({ path: `/chestionare/${s}`, priority: 0.6, changeFrequency: "monthly" as const, lastModified: undefined })),
     ...articleSlugs().map((s) => {
       const a = getArticle(locale, s);

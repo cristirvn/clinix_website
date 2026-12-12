@@ -36,7 +36,8 @@ export interface BrainmapFixed {
     title: string;
     rows: BrainmapFixedPoint[];
     totalLabel: string;
-    price: string;
+    /** Link to "Servicii & Prețuri" — prices are shown only there (client, Dec 2026). */
+    priceLink: string;
     keep: string;
   };
   proof: {
@@ -84,9 +85,8 @@ export interface BrainmapFixed {
     durataOptions: string[];
     incercatLabel: string;
     optional: string;
-    priceNoteStrong: string;
-    priceNoteRest: string;
-    priceCheck: string;
+    /** What a BrainMap includes (no price). */
+    includesNote: string;
     gdprBefore: string;
     gdprLink: string;
     gdprAfter: string;

@@ -7,6 +7,8 @@ import {
   moveTestimonial,
   saveDeviceText,
   saveImage,
+  saveReviewLink,
+  saveTeamBio,
   saveTestimonial,
   saveVideo,
   setTestimonialVisible,
@@ -16,6 +18,7 @@ import {
 import { LogoMark } from "@/components/layout/Logo";
 import {
   DEVICE_TEXT_MAX,
+  TEAM_BIO_MAX,
   isServiceSlug,
   type Bilingual,
   type CmsData,
@@ -25,6 +28,7 @@ import {
 } from "@/lib/cms/types";
 import { IMAGES, VIDEOS, type ImageKey, type VideoKey } from "@/content/media";
 import { DEVICE_TEXT_FIELDS, type DeviceId, type DeviceTextField } from "@/content/pages/equipment";
+import type { TeamBioId } from "@/content/team";
 import { IMAGE_GROUPS, IMAGE_SLOTS, VIDEO_GROUPS, VIDEO_SLOTS } from "@/lib/cms/slots";
 import { autoPoster, vimeoId, youtubeId } from "@/lib/video";
 import { btn, card, field, hint, label } from "./ui";
@@ -57,7 +61,26 @@ export interface AdminDevice {
   defaults: Record<"ro" | "en", Record<DeviceTextField, string>>;
 }
 
-type View = TestimonialPage | "all" | "videos" | "images" | "equipment";
+/** A team member in /admin → Echipa: portrait, the video on their page and its description. */
+export interface AdminTeamMember {
+  id: string;
+  name: string;
+  role: string;
+  photo: ImageKey;
+  video: VideoKey | null;
+  /** Their page on the site (internal path), if any. */
+  href: string | null;
+  /** Set when the page description can be rewritten here. */
+  bio: { id: TeamBioId; defaults: Record<"ro" | "en", string> } | null;
+}
+
+/** A Google review card (home, NeuroFit) and the link it opens. */
+export interface AdminReview {
+  name: string;
+  quote: string;
+}
+
+type View = TestimonialPage | "all" | "videos" | "images" | "equipment" | "team" | "reviews";
 type Toast = { kind: "ok" | "error"; text: string } | null;
 
 /**
@@ -72,6 +95,9 @@ export function AdminApp({
   initial,
   services,
   devices,
+  team,
+  reviews,
+  reviewsFallback,
   storage,
   uploadMode,
   loadError,
@@ -79,6 +105,10 @@ export function AdminApp({
   initial: CmsData;
   services: AdminService[];
   devices: AdminDevice[];
+  team: AdminTeamMember[];
+  reviews: AdminReview[];
+  /** Where a review card goes while it has no link of its own. */
+  reviewsFallback: string;
   storage: "redis" | "file" | "none";
   uploadMode: UploadMode;
   loadError: boolean;
@@ -192,6 +222,12 @@ export function AdminApp({
             ))}
             <Chip active={view === "equipment"} onClick={() => setView("equipment")} count={`${devicesTouched}/${devices.length}`}>
               Pagina Aparatură
+            </Chip>
+            <Chip active={view === "team"} onClick={() => setView("team")} count={`${Object.keys(data.team).length}/${team.filter((m) => m.bio).length}`}>
+              Echipa
+            </Chip>
+            <Chip active={view === "reviews"} onClick={() => setView("reviews")} count={`${Object.keys(data.reviews).length}/${reviews.length}`}>
+              Recenzii Google
             </Chip>
             <Chip active={view === "videos"} onClick={() => setView("videos")} count={`${videosSet}/${Object.keys(VIDEOS).length}`}>
               Toate videoclipurile
@@ -309,6 +345,100 @@ export function AdminApp({
                   }
                 />
               </section>
+            ))}
+          </>
+        ) : view === "team" ? (
+          <>
+            <div className="flex flex-wrap items-end justify-between gap-3 border-t border-line pt-6">
+              <div>
+                <h2 className="text-[1.9rem] sm:text-[2.3rem]">Echipa</h2>
+                <p className="text-ink-soft">
+                  Pentru fiecare om: fotografia de pe pagina Echipă și, dacă are pagina lui, video-ul și descrierea de sub video. Ce lași gol rămâne
+                  cum e acum pe site.
+                </p>
+              </div>
+              <a href="/echipa" target="_blank" rel="noopener" className={btn.small}>
+                Vezi pagina pe site ↗
+              </a>
+            </div>
+            <nav aria-label="Oameni" className="flex flex-wrap gap-2">
+              {team.map((m) => (
+                <a key={m.id} href={`#om-${m.id}`} className={btn.small}>
+                  {m.name}
+                </a>
+              ))}
+            </nav>
+            {team.map((m) => (
+              <section key={m.id} id={`om-${m.id}`} aria-labelledby={`om-${m.id}-t`} className="scroll-mt-24 space-y-4">
+                <div className="flex flex-wrap items-end justify-between gap-3 pt-4">
+                  <div>
+                    <h3 id={`om-${m.id}-t`} className="text-[1.5rem] sm:text-[1.7rem]">
+                      {m.name}
+                    </h3>
+                    <p className="text-ink-soft">{m.role}</p>
+                  </div>
+                  {m.href && (
+                    <a href={m.href} target="_blank" rel="noopener" className={btn.small}>
+                      Vezi pagina lui / ei ↗
+                    </a>
+                  )}
+                </div>
+                <ImageCard
+                  imageKey={m.photo}
+                  title="Fotografia (portret)"
+                  current={data.images[m.photo] ?? ""}
+                  pending={pending}
+                  uploadMode={uploadMode}
+                  onSave={onSaveImage(m.photo)}
+                />
+                {m.video && (
+                  <VideoCard
+                    videoKey={m.video}
+                    title="Video-ul de pe pagina lui / ei"
+                    current={data.media[m.video] ?? ""}
+                    pending={pending}
+                    uploadMode={uploadMode}
+                    onSave={onSaveVideo(m.video)}
+                  />
+                )}
+                {m.bio && (
+                  <TeamBioCard
+                    key={`${m.id}-${data.updatedAt ?? ""}`}
+                    member={m}
+                    bioId={m.bio.id}
+                    defaults={m.bio.defaults}
+                    current={data.team[m.bio.id]}
+                    pending={pending}
+                    onSave={(bio) =>
+                      run(
+                        () => saveTeamBio(m.bio!.id, bio),
+                        bio.ro || bio.en ? "Descrierea e salvată. Apare acum pe site." : "Am pus înapoi descrierea inițială.",
+                      )
+                    }
+                  />
+                )}
+              </section>
+            ))}
+          </>
+        ) : view === "reviews" ? (
+          <>
+            <div className="border-t border-line pt-6">
+              <h2 className="text-[1.9rem] sm:text-[2.3rem]">Recenzii Google</h2>
+              <p className="text-ink-soft">
+                Cardurile cu recenzii de pe prima pagină și de pe NeuroFit. Când cineva apasă pe un card, se deschide recenzia pe Google. Ca să iei
+                linkul unei recenzii: în Google Maps deschide recenzia, apasă „Distribuie” și copiază linkul. Fără link, cardul deschide pagina
+                clinicii pe Google.
+              </p>
+            </div>
+            {reviews.map((r, i) => (
+              <ReviewLinkCard
+                key={`${i}-${data.reviews[String(i)] ?? ""}`}
+                review={r}
+                current={data.reviews[String(i)] ?? ""}
+                fallback={reviewsFallback}
+                pending={pending}
+                onSave={(url) => run(() => saveReviewLink(i, url), url ? "Link salvat." : "Cardul deschide acum pagina clinicii pe Google.")}
+              />
             ))}
           </>
         ) : view === "images" ? (
@@ -712,6 +842,179 @@ function ImageCard({
           </p>
         </div>
       </div>
+    </section>
+  );
+}
+
+// ── Team member page descriptions ───────────────────────────────────────────
+
+/**
+ * The description under the video on a team member's page, per language.
+ * Empty = the site keeps its text (shown in grey). One paragraph per line.
+ */
+function TeamBioCard({
+  member,
+  bioId,
+  defaults,
+  current,
+  pending,
+  onSave,
+}: {
+  member: AdminTeamMember;
+  bioId: TeamBioId;
+  defaults: Record<"ro" | "en", string>;
+  current: Bilingual | undefined;
+  pending: boolean;
+  onSave: (bio: Bilingual) => void;
+}) {
+  const [bio, setBio] = useState<Bilingual>(() => ({ ro: current?.ro ?? "", en: current?.en ?? "" }));
+  const [lang, setLang] = useState<"ro" | "en">("ro");
+  const saved = JSON.stringify({ ro: current?.ro ?? "", en: current?.en ?? "" });
+  const changed = JSON.stringify({ ro: bio.ro.trim(), en: bio.en.trim() }) !== saved;
+  const id = `bio-${bioId}`;
+  const value = bio[lang];
+
+  return (
+    <section className={card} aria-labelledby={`${id}-title`}>
+      <h3 id={`${id}-title`} className="text-[1.3rem] sm:text-[1.45rem]">
+        Descrierea de pe pagina lui / ei
+      </h3>
+      <p className={hint}>
+        Apare sub video, pe pagina lui {member.name}. Câte un paragraf pe fiecare rând. Câmp gol = rămâne textul de acum (scris cu gri).
+      </p>
+      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Limba">
+        {(
+          [
+            ["ro", "Română (site-ul .ro)"],
+            ["en", "Engleză (site-ul .co.uk)"],
+          ] as const
+        ).map(([k, text]) => (
+          <button
+            key={k}
+            type="button"
+            aria-pressed={lang === k}
+            onClick={() => setLang(k)}
+            className={`inline-flex min-h-11 items-center rounded-full px-4 text-[0.95rem] font-semibold transition ${
+              lang === k ? "bg-primary text-on-primary" : "bg-surface text-ink ring-1 ring-line hover:ring-ink/40"
+            }`}
+          >
+            {text}
+          </button>
+        ))}
+      </div>
+      <form
+        className="mt-5 space-y-4"
+        onSubmit={(e) => {
+          e.preventDefault();
+          onSave({ ro: bio.ro.trim(), en: bio.en.trim() });
+        }}
+      >
+        <div>
+          <label htmlFor={`${id}-${lang}`} className={label}>
+            Descrierea ({lang === "ro" ? "română" : "engleză"})
+          </label>
+          <textarea
+            id={`${id}-${lang}`}
+            rows={8}
+            value={value}
+            maxLength={TEAM_BIO_MAX}
+            placeholder={defaults[lang]}
+            onChange={(e) => setBio((b) => ({ ...b, [lang]: e.target.value }))}
+            className={field}
+          />
+          {!value && defaults[lang] && (
+            <button
+              type="button"
+              className="mt-1.5 min-h-10 text-[0.9rem] font-semibold text-primary underline underline-offset-4"
+              onClick={() => setBio((b) => ({ ...b, [lang]: defaults[lang] }))}
+            >
+              Pornește de la textul de acum
+            </button>
+          )}
+        </div>
+        <div className="flex flex-wrap gap-2 border-t border-line pt-5">
+          <button type="submit" className={btn.primary} disabled={pending || !changed}>
+            {pending ? "Se salvează…" : "Salvează descrierea"}
+          </button>
+          {(current?.ro || current?.en) && (
+            <button
+              type="button"
+              className={btn.outline}
+              disabled={pending}
+              onClick={() => {
+                setBio({ ro: "", en: "" });
+                onSave({ ro: "", en: "" });
+              }}
+            >
+              Revino la textul inițial
+            </button>
+          )}
+        </div>
+      </form>
+    </section>
+  );
+}
+
+// ── Google review links ─────────────────────────────────────────────────────
+
+function ReviewLinkCard({
+  review,
+  current,
+  fallback,
+  pending,
+  onSave,
+}: {
+  review: AdminReview;
+  current: string;
+  fallback: string;
+  pending: boolean;
+  onSave: (url: string) => void;
+}) {
+  const [url, setUrl] = useState(current);
+  const changed = url.trim() !== current;
+  const id = `rev-${review.name.replace(/\W+/g, "-")}`;
+  return (
+    <section className={card} aria-labelledby={`${id}-title`}>
+      <h3 id={`${id}-title`} className="text-[1.3rem] sm:text-[1.45rem]">
+        {review.name}
+      </h3>
+      <p className="mt-1 text-ink-soft">„{review.quote}”</p>
+      <form
+        className="mt-4 space-y-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          onSave(url.trim());
+        }}
+      >
+        <label htmlFor={id} className={label}>
+          Linkul recenziei pe Google
+        </label>
+        <input id={id} type="url" inputMode="url" value={url} placeholder="https://maps.app.goo.gl/…" onChange={(e) => setUrl(e.target.value)} className={field} />
+        <p className={hint}>
+          Acum deschide:{" "}
+          <a href={current || fallback} target="_blank" rel="noopener noreferrer" className="break-all font-semibold text-primary underline underline-offset-4">
+            {current ? "recenzia" : "pagina clinicii pe Google"} ↗
+          </a>
+        </p>
+        <div className="flex flex-wrap gap-2 pt-1">
+          <button type="submit" className={btn.primary} disabled={pending || !changed}>
+            {pending ? "Se salvează…" : "Salvează linkul"}
+          </button>
+          {current && (
+            <button
+              type="button"
+              className={btn.outline}
+              disabled={pending}
+              onClick={() => {
+                setUrl("");
+                onSave("");
+              }}
+            >
+              Scoate linkul
+            </button>
+          )}
+        </div>
+      </form>
     </section>
   );
 }

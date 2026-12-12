@@ -113,7 +113,7 @@ export const lpEmsellaEn: LpEmsellaContent = {
     steps: [
       { title: "You fill in the form", text: "One minute. You tell us about your situation." },
       { title: "We call you", text: "We check a few things and book you in over the phone." },
-      { title: "You come for your first session", text: "28 minutes on the chair, at the clinic in Bucharest." },
+      { title: "You come for your first session", text: "28 minutes on the chair, at the clinic." },
       { title: "You feel whether the muscle responds", text: "Right there, on the chair. No waiting weeks to find out." },
     ],
   },
@@ -138,11 +138,7 @@ export const lpEmsellaEn: LpEmsellaContent = {
       { lead: "Intensity set for you.", text: "Adjusted at every session, according to how you respond." },
       { lead: "No recovery time.", text: "You get up and carry on with your day straight away." },
     ],
-    prices: [
-      { label: "One session", amount: "250 RON" },
-      { label: "5-session package", amount: "1,150 RON" },
-      { label: "10-session package", amount: "2,000 RON" },
-    ],
+    priceLink: "See the prices at your clinic",
     notes: [
       "You usually need several sessions, because this is muscle training, not a procedure. A muscle doesn’t get stronger all at once. We recommend at least 10 sessions for the training to take effect.",
       "You don’t have to take the 10-session package straight away. You can start with one session, take the 5-session package and continue afterwards, or go straight for 10.",
@@ -191,7 +187,7 @@ export const lpEmsellaEn: LpEmsellaContent = {
       { q: "How long does a session last?", a: "28 minutes. You don’t need any extra time before or after." },
       {
         q: "How much does it cost?",
-        a: "250 RON for one session. The 5-session package costs 1,150 RON and the 10-session package costs 2,000 RON. You don’t have to buy a package straight away.",
+        a: "You’ll find the price of a session and of the 5- and 10-session packages under Services & Pricing. You don’t have to buy a package straight away.",
       },
       { q: "Do I have to undress?", a: "No. You sit on the chair fully clothed. No one touches you." },
       {
@@ -255,9 +251,6 @@ export const lpEmsellaEn: LpEmsellaContent = {
     },
     contraindicatii:
       "I confirm that I am not pregnant, I do not have a pacemaker, I do not have metal implants in the pelvic area and I do not have a copper coil (IUD).",
-    priceNote:
-      "250 RON for one session. 1,150 RON for the 5-session package. 2,000 RON for the 10-session package. You can start with a single session and decide afterwards.",
-    pretOk: "I have read and agree to these prices.",
     consent: "I agree to be contacted about my application.",
     submit: "Send my application →",
     sending: "Sending…",
@@ -271,7 +264,6 @@ export const lpEmsellaEn: LpEmsellaContent = {
       situatie: "Choose the option that fits best.",
       durata: "Choose how long you have had this problem.",
       contraindicatii: "You need to confirm you have no contraindications before you can send the form.",
-      pretOk: "You need to confirm you agree to these prices before you can send the form.",
       consent: "You need to tick the box agreeing to be contacted before you can send the form.",
       form: "Something went wrong. Please try again.",
     },

@@ -15,9 +15,10 @@ type Errors = Partial<Record<"name" | "age" | "phone" | "email" | "consent", str
 
 /**
  * BrainMap application form (LPs + /brainmap). Ported from the approved build:
- * same fields, same two gating checkboxes (price + GDPR), same GHL keys
- * (`sursa`, `lp`, `concern`, `acord_pret`, `varsta`, `lp_situatie`,
- * `lp_durata`, `lp_incercat`). After success it shows the inline thank-you.
+ * same fields and GHL keys (`sursa`, `lp`, `concern`, `varsta`,
+ * `lp_situatie`, `lp_durata`, `lp_incercat`). Dec 2026: no price and no
+ * price checkbox any more (prices only on "Servicii & Prețuri") — the
+ * consent checkbox is the only one. After success it shows the inline thank-you.
  */
 export function BrainmapForm({ lp, copy, formId }: { lp: BrainmapLp; copy: BrainmapFixed["form"]; formId: string }) {
   const { locale, dict } = useLocale();
@@ -29,12 +30,11 @@ export function BrainmapForm({ lp, copy, formId }: { lp: BrainmapLp; copy: Brain
   const [durata, setDurata] = useState("");
   const [incercat, setIncercat] = useState("");
   const [website, setWebsite] = useState("");
-  const [agreedPrice, setAgreedPrice] = useState(false);
   const [agreedGdpr, setAgreedGdpr] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "error" | "done">("idle");
   const doneRef = useRef<HTMLDivElement>(null);
-  const consentOk = agreedPrice && agreedGdpr;
+  const consentOk = agreedGdpr;
   const uid = lp.slug;
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -49,7 +49,7 @@ export function BrainmapForm({ lp, copy, formId }: { lp: BrainmapLp; copy: Brain
     setErrors(fe);
     if (Object.keys(fe).length > 0) {
       const first = Object.keys(fe)[0];
-      document.getElementById(first === "consent" ? `pret-${uid}` : `${first}-${uid}`)?.focus();
+      document.getElementById(first === "consent" ? `gdpr-${uid}` : `${first}-${uid}`)?.focus();
       return;
     }
 
@@ -67,7 +67,6 @@ export function BrainmapForm({ lp, copy, formId }: { lp: BrainmapLp; copy: Brain
         sursa: formId,
         lp: lp.slug,
         concern: lp.concern,
-        acord_pret: "da",
         ...(age.trim() ? { varsta: age.trim() } : {}),
         ...(situatie ? { lp_situatie: situatie } : {}),
         ...(durata ? { lp_durata: durata } : {}),
@@ -192,25 +191,12 @@ export function BrainmapForm({ lp, copy, formId }: { lp: BrainmapLp; copy: Brain
         onChange={(e) => setIncercat(e.target.value)}
       />
 
-      <div className="rounded-[var(--radius)] border-l-4 border-accent bg-bg-alt px-5 py-4 text-ink-soft">
-        <b className="text-ink">{copy.priceNoteStrong}</b>
-        {copy.priceNoteRest}
-      </div>
+      <p className="rounded-[var(--radius)] border-l-4 border-accent bg-bg-alt px-5 py-4 text-ink-soft">{copy.includesNote}</p>
 
       <div className="space-y-4">
-        <label className="flex cursor-pointer items-start gap-3 text-[0.95rem] leading-snug">
-          <input
-            id={`pret-${uid}`}
-            type="checkbox"
-            checked={agreedPrice}
-            onChange={(e) => setAgreedPrice(e.target.checked)}
-            className={check}
-            aria-invalid={errors.consent && !agreedPrice ? true : undefined}
-          />
-          <span>{copy.priceCheck}</span>
-        </label>
         <label className="flex cursor-pointer items-start gap-3 text-[0.95rem] leading-snug text-ink-soft">
           <input
+            id={`gdpr-${uid}`}
             type="checkbox"
             checked={agreedGdpr}
             onChange={(e) => setAgreedGdpr(e.target.checked)}

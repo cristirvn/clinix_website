@@ -3,7 +3,6 @@ import { L } from "@/components/ui/L";
 import { ArrowIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { VideoPlayer } from "@/components/ui/VideoPlayer";
-import { RecommendedStrip } from "@/components/pages/shared";
 import type { HowItWorksContent } from "@/content/pages/ro/how-it-works";
 
 /** The five-step patient journey as a numbered list (vertical on phones, five columns on desktop). */
@@ -98,18 +97,12 @@ export function ServiceBlocks({
 export function AboutTeaser({ content }: { content: HowItWorksContent["about"] }) {
   return (
     <Section tone="alt">
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-16">
-        <div>
-          <h2 className="text-[2.1rem] sm:text-5xl">{content.title}</h2>
-          <p className="mt-5 text-lg text-ink-soft sm:text-xl">{content.text}</p>
-          <ButtonLink href={content.link.href} variant="ghost" className="mt-8 text-lg">
-            {content.link.label}
-          </ButtonLink>
-        </div>
-        <div>
-          <p className="mb-4 text-[0.875rem] font-semibold text-ink-soft">{content.recommendedTitle}</p>
-          <RecommendedStrip names={content.recommendedBy} placeholderLabel={content.placeholderLabel} />
-        </div>
+      <div className="max-w-3xl">
+        <h2 className="text-[2.1rem] sm:text-5xl">{content.title}</h2>
+        <p className="mt-5 text-lg text-ink-soft sm:text-xl">{content.text}</p>
+        <ButtonLink href={content.link.href} variant="ghost" className="mt-8 text-lg">
+          {content.link.label}
+        </ButtonLink>
       </div>
     </Section>
   );

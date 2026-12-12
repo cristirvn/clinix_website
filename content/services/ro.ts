@@ -17,7 +17,7 @@ export const SERVICES_RO: ServicesLocale = {
     seo: {
       title: "Servicii și aparatură",
       description:
-        "BrainMap (qEEG), neurofeedback, taVNS, tPBM, CES, psihoterapie, psihiatrie și EmSella la Emmanuel CliniX, în București. Ce este fiecare, cum decurge o ședință și cui îi este de folos.",
+        "BrainMap (qEEG), neurofeedback, taVNS, tPBM, CES, psihoterapie, psihiatrie și EmSella la Emmanuel CliniX. Ce este fiecare, cum decurge o ședință și cui îi este de folos.",
     },
     hero: {
       eyebrow: "Servicii",
@@ -40,7 +40,7 @@ export const SERVICES_RO: ServicesLocale = {
       seo: {
         title: "BrainMap (qEEG) — harta activității creierului",
         description:
-          "BrainMap este o hartă a activității electrice a creierului (qEEG). 30 de minute, cu hainele pe tine, fără radiații și fără ace. Interpretare în aceeași vizită, în București.",
+          "BrainMap este o hartă a activității electrice a creierului (qEEG). 30 de minute, cu hainele pe tine, fără radiații și fără ace. Interpretare în aceeași vizită.",
       },
       card: {
         name: "BrainMap · qEEG",
@@ -113,7 +113,7 @@ export const SERVICES_RO: ServicesLocale = {
           },
           {
             q: "Cât costă?",
-            a: "1.200 de lei. Intră scanarea, interpretarea pe loc, consultul psihologic și PDF-ul cu recomandări. Dacă mergi mai departe cu noi, îți scădem integral suma din program.",
+            a: "Prețul îl găsești la Servicii & Prețuri, pentru clinica ta. Intră scanarea, interpretarea pe loc, consultul psihologic și PDF-ul cu recomandări. Dacă mergi mai departe cu noi, îți scădem integral suma din program.",
           },
           {
             q: "Ce se întâmplă cu datele mele?",
@@ -450,9 +450,9 @@ export const SERVICES_RO: ServicesLocale = {
       slug: "psihoterapie",
       schemaType: "PsychologicalTreatment",
       seo: {
-        title: "Psihoterapie în București",
+        title: "Psihoterapie",
         description:
-          "Psihoterapie la Emmanuel CliniX, în București: discuții regulate cu un psihoterapeut, confidențial, în ritmul tău. Poți porni și de la datele din BrainMap.",
+          "Psihoterapie la Emmanuel CliniX: discuții regulate cu un psihoterapeut, confidențial, în ritmul tău. Poți porni și de la datele din BrainMap.",
       },
       card: {
         name: "Psihoterapie",
@@ -554,9 +554,9 @@ export const SERVICES_RO: ServicesLocale = {
       slug: "psihiatrie",
       schemaType: "MedicalTherapy",
       seo: {
-        title: "Psihiatrie în București",
+        title: "Psihiatrie",
         description:
-          "Consult psihiatric la Emmanuel CliniX, în București: evaluare, diagnostic și plan de tratament cu un medic specialist psihiatru. Poți porni și de la datele din BrainMap.",
+          "Consult psihiatric la Emmanuel CliniX: evaluare, diagnostic și plan de tratament cu un medic specialist psihiatru. Poți porni și de la datele din BrainMap.",
       },
       card: {
         name: "Psihiatrie",
@@ -656,7 +656,7 @@ export const SERVICES_RO: ServicesLocale = {
       seo: {
         title: "Neurofeedback — creierul învață să se regleze singur",
         description:
-          "Neurofeedback la Emmanuel CliniX, în București. Protocol făcut pe baza BrainMap-ului tău. Ședințe de 30–45 de minute, nedureroase, fără medicamente.",
+          "Neurofeedback la Emmanuel CliniX. Protocol făcut pe baza BrainMap-ului tău. Ședințe de 30–45 de minute, nedureroase, fără medicamente.",
       },
       card: {
         name: "Neurofeedback",
@@ -757,7 +757,7 @@ export const SERVICES_RO: ServicesLocale = {
       seo: {
         title: "EmSella — întărirea planșeului pelvin, pe scaun",
         description:
-          "EmSella întărește planșeul pelvin în 28 de minute pe scaun, cu hainele pe tine — fără ace, fără recuperare. Pentru pierderi de urină la efort, urgență și treziri de noapte. În București.",
+          "EmSella întărește planșeul pelvin în 28 de minute pe scaun, cu hainele pe tine — fără ace, fără recuperare. Pentru pierderi de urină la efort, urgență și treziri de noapte.",
       },
       card: {
         name: "EmSella",
@@ -832,7 +832,7 @@ export const SERVICES_RO: ServicesLocale = {
           { q: "Cât durează o ședință?", a: "28 de minute, fără alt timp de pregătire înainte sau după." },
           {
             q: "Cât costă?",
-            a: "250 de lei o ședință. Pachetul de 5 ședințe costă 1.150 de lei, iar cel de 10 ședințe, 2.000 de lei. Nu trebuie să iei un pachet din prima.",
+            a: "Prețul unei ședințe și al pachetelor de 5 și de 10 ședințe îl găsești la Servicii & Prețuri. Nu trebuie să iei un pachet din prima.",
           },
           { q: "Trebuie să mă dezbrac?", a: "Nu. Stai pe scaun îmbrăcat și nu te atinge nimeni." },
           {

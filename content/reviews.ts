@@ -3,6 +3,12 @@
  * The quotes are the reviewers' own words (Romanian); the English text is a
  * translation for the .co.uk site. Update the rating and count when Google does.
  */
+/**
+ * Where a review card goes while it has no link of its own (set per review in
+ * /admin → Recenzii Google): the clinic on Google Maps, with its reviews.
+ */
+export const GOOGLE_REVIEWS_URL = "https://www.google.com/maps/search/?api=1&query=Emmanuel%20CliniX%20Bucure%C8%99ti";
+
 export const GOOGLE_RATING = { score: { ro: "4,9", en: "4.9" }, count: "100+" } as const;
 
 export interface GoogleReview {

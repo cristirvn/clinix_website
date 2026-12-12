@@ -18,7 +18,7 @@ import type { LpSomnFormCopy } from "@/content/lp-somn";
  */
 const AB_VARIANT = "A";
 
-type ErrorKey = "name" | "age" | "phone" | "email" | "situatie" | "durata" | "pretOk" | "consent" | "form";
+type ErrorKey = "name" | "age" | "phone" | "email" | "situatie" | "durata" | "consent" | "form";
 type Errors = Partial<Record<ErrorKey, string>>;
 
 function Check({
@@ -65,7 +65,6 @@ export function LpSomnApplyForm({ copy }: { copy: LpSomnFormCopy }) {
   const [situatie, setSituatie] = useState("");
   const [durata, setDurata] = useState("");
   const [incercat, setIncercat] = useState("");
-  const [pretOk, setPretOk] = useState(false);
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
 
@@ -89,7 +88,6 @@ export function LpSomnApplyForm({ copy }: { copy: LpSomnFormCopy }) {
     if (!m || !isValidEmailShape(m)) fe.email = e.email;
     if (!situatie) fe.situatie = e.situatie;
     if (!durata) fe.durata = e.durata;
-    if (!pretOk) fe.pretOk = e.pretOk;
     if (!consent) fe.consent = e.consent;
     if (Object.keys(fe).length > 0) {
       setErrors(fe);
@@ -114,7 +112,6 @@ export function LpSomnApplyForm({ copy }: { copy: LpSomnFormCopy }) {
         varsta: a,
         situatie: valueOf(copy.situatie.options, situatie),
         i3_durata: valueOf(copy.durata.options, durata),
-        pret_confirmat: "da",
         consimtamant: "da",
         ...(t ? { incercat: t } : {}),
       },
@@ -208,9 +205,6 @@ export function LpSomnApplyForm({ copy }: { copy: LpSomnFormCopy }) {
       <p className="rounded-[var(--radius)] border border-line bg-bg-alt px-5 py-4 text-base">{copy.priceNote}</p>
 
       <div className="space-y-4">
-        <Check checked={pretOk} onChange={setPretOk} error={errors.pretOk}>
-          {copy.priceConfirm}
-        </Check>
         <Check checked={consent} onChange={setConsent} error={errors.consent}>
           {copy.consent}{" "}
           <L href="/politica-de-confidentialitate" target="_blank" className="text-ink-soft underline underline-offset-2">
@@ -227,7 +221,7 @@ export function LpSomnApplyForm({ copy }: { copy: LpSomnFormCopy }) {
 
       <button
         type="submit"
-        disabled={status === "submitting" || !consent || !pretOk}
+        disabled={status === "submitting" || !consent}
         className={buttonClass("cta", "lg", "w-full")}
       >
         {status === "submitting" ? copy.sending : copy.submit}

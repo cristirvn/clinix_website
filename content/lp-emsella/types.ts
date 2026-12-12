@@ -50,7 +50,8 @@ export interface LpEmsellaContent {
     eyebrow: string;
     title: string;
     items: LpEmsellaLeadText[];
-    prices: Array<{ label: string; amount: string }>;
+    /** Link to "Servicii & Prețuri" (no prices on the LP — client, Dec 2026). */
+    priceLink: string;
     notes: string[];
   };
   proof: { eyebrow: string; title: string; lead: string; name: string; role: string };
@@ -79,8 +80,6 @@ export interface LpEmsellaContent {
     durata: { label: string; placeholder: string; options: LpEmsellaOption[] };
     incercat: { label: string; optional: string; placeholder: string };
     contraindicatii: string;
-    priceNote: string;
-    pretOk: string;
     consent: string;
     submit: string;
     sending: string;
@@ -94,7 +93,6 @@ export interface LpEmsellaContent {
       situatie: string;
       durata: string;
       contraindicatii: string;
-      pretOk: string;
       consent: string;
       form: string;
     };

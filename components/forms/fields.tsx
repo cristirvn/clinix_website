@@ -1,9 +1,9 @@
 "use client";
 
+import { useContact } from "@/components/layout/Location";
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 import { L } from "@/components/ui/L";
 import { useLocale } from "@/components/layout/LocaleProvider";
-import { CLINIC } from "@/lib/site";
 
 /**
  * Form controls shared by every form (quizzes, LPs, contact). Large inputs and
@@ -175,13 +175,14 @@ export function Honeypot({ value, onChange }: { value: string; onChange: (v: str
 
 /** Generic "couldn't send" message with the phone number. */
 export function SubmitError({ show }: { show: boolean }) {
+  const contact = useContact();
   const { dict } = useLocale();
   if (!show) return null;
   return (
     <p className="rounded-[var(--radius)] bg-danger/10 px-4 py-3 text-sm font-medium text-danger" role="alert">
       {dict.form.error}{" "}
-      <a href={CLINIC.phoneHref} className="underline">
-        {CLINIC.phone}
+      <a href={contact.phoneHref} className="underline">
+        {contact.phone}
       </a>
       .
     </p>

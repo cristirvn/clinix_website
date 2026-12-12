@@ -16,7 +16,7 @@ export const SERVICES_EN: ServicesLocale = {
     seo: {
       title: "Services and equipment",
       description:
-        "BrainMap (qEEG), neurofeedback, taVNS, tPBM, CES, psychotherapy, psychiatry and EmSella at Emmanuel CliniX in Bucharest. What each one is, how a session goes and who it helps.",
+        "BrainMap (qEEG), neurofeedback, taVNS, tPBM, CES, psychotherapy, psychiatry and EmSella at Emmanuel CliniX. What each one is, how a session goes and who it helps.",
     },
     hero: {
       eyebrow: "Services",
@@ -39,7 +39,7 @@ export const SERVICES_EN: ServicesLocale = {
       seo: {
         title: "BrainMap (qEEG) — a map of your brain activity",
         description:
-          "BrainMap is a map of your brain's electrical activity (qEEG). 30 minutes, fully clothed, no radiation and no needles. Interpreted in the same visit, in Bucharest.",
+          "BrainMap is a map of your brain's electrical activity (qEEG). 30 minutes, fully clothed, no radiation and no needles. Interpreted in the same visit.",
       },
       card: {
         name: "BrainMap · qEEG",
@@ -107,7 +107,7 @@ export const SERVICES_EN: ServicesLocale = {
           },
           {
             q: "How much does it cost?",
-            a: "1,200 RON. It includes the scan, the on-the-spot interpretation, the psychological consultation and the PDF with recommendations. If you go further with us, we deduct the full amount from the programme.",
+            a: "You’ll find the price under Services & Pricing, for your clinic. It includes the scan, the on-the-spot interpretation, the psychological consultation and the PDF with recommendations. If you go further with us, we deduct the full amount from the programme.",
           },
           {
             q: "What happens to my data?",
@@ -426,9 +426,9 @@ export const SERVICES_EN: ServicesLocale = {
       slug: "psihoterapie",
       schemaType: "PsychologicalTreatment",
       seo: {
-        title: "Psychotherapy in Bucharest",
+        title: "Psychotherapy",
         description:
-          "Psychotherapy at Emmanuel CliniX in Bucharest: regular sessions with a psychotherapist, confidential, at your own pace. You can also start from your BrainMap data.",
+          "Psychotherapy at Emmanuel CliniX: regular sessions with a psychotherapist, confidential, at your own pace. You can also start from your BrainMap data.",
       },
       card: {
         name: "Psychotherapy",
@@ -510,9 +510,9 @@ export const SERVICES_EN: ServicesLocale = {
       slug: "psihiatrie",
       schemaType: "MedicalTherapy",
       seo: {
-        title: "Psychiatry in Bucharest",
+        title: "Psychiatry",
         description:
-          "Psychiatric consultation at Emmanuel CliniX in Bucharest: assessment, diagnosis and a treatment plan with a consultant psychiatrist. You can also start from your BrainMap data.",
+          "Psychiatric consultation at Emmanuel CliniX: assessment, diagnosis and a treatment plan with a consultant psychiatrist. You can also start from your BrainMap data.",
       },
       card: {
         name: "Psychiatry",
@@ -597,7 +597,7 @@ export const SERVICES_EN: ServicesLocale = {
       seo: {
         title: "Neurofeedback — the brain learns to regulate itself",
         description:
-          "Neurofeedback at Emmanuel CliniX in Bucharest. A protocol built on your BrainMap. Painless 30–45 minute sessions, no medication.",
+          "Neurofeedback at Emmanuel CliniX. A protocol built on your BrainMap. Painless 30–45 minute sessions, no medication.",
       },
       card: {
         name: "Neurofeedback",
@@ -698,7 +698,7 @@ export const SERVICES_EN: ServicesLocale = {
       seo: {
         title: "EmSella — pelvic floor strengthening, in a chair",
         description:
-          "EmSella strengthens the pelvic floor in 28 minutes in a chair, fully clothed — no needles, no recovery time. For leaks when you cough or lift, sudden urgency and waking at night. In Bucharest.",
+          "EmSella strengthens the pelvic floor in 28 minutes in a chair, fully clothed — no needles, no recovery time. For leaks when you cough or lift, sudden urgency and waking at night.",
       },
       card: {
         name: "EmSella",
@@ -773,7 +773,7 @@ export const SERVICES_EN: ServicesLocale = {
           { q: "How long does a session last?", a: "28 minutes, with no extra preparation time before or after." },
           {
             q: "How much does it cost?",
-            a: "250 RON for one session. The 5-session package costs 1,150 RON, and the 10-session one 2,000 RON. You don’t have to buy a package straight away.",
+            a: "You’ll find the price of a session and of the 5- and 10-session packages under Services & Pricing. You don’t have to buy a package straight away.",
           },
           { q: "Do I have to undress?", a: "No. You sit on the chair fully clothed and no one touches you." },
           {

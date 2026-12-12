@@ -130,7 +130,7 @@ export const lpSomnBRo: LpSomnBContent = {
       title: "Pentru cine NU e BrainMap",
       items: [
         "Nu aplica dacă cauți doar o rețetă pentru somnifere — noi nu prescriem tratament fără evaluare.",
-        "Nu aplica dacă nu poți veni la o evaluare de 20 de minute, în clinică, în București.",
+        "Nu aplica dacă nu poți veni la o evaluare de 20 de minute, în clinică.",
         "Nu aplica dacă nu ești dispus să urmezi un plan minim 4-6 săptămâni — schimbările reale au nevoie de timp.",
         "Nu aplica dacă vrei doar o părere, fără să faci ceva concret cu ea.",
         "Nu aplica dacă bugetul pentru evaluare e o problemă chiar acum — mai bine aștepți momentul potrivit.",

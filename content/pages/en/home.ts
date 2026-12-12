@@ -2,9 +2,9 @@ import type { HomeContent } from "@/content/pages/home";
 
 export const HOME_EN: HomeContent = {
   seo: {
-    title: "Emmanuel CliniX — Brain wellness and longevity, in Bucharest",
+    title: "Emmanuel CliniX — Brain wellness and longevity",
     description:
-      "See how your brain works with BrainMap in 30 minutes, then train it with non-invasive methods, here in Bucharest.",
+      "See how your brain works with BrainMap in 30 minutes, then train it with non-invasive methods.",
   },
   hero: {
     eyebrow: "Wellness for the brain",
@@ -111,7 +111,7 @@ export const HOME_EN: HomeContent = {
       },
       {
         q: "How much does it cost?",
-        a: "The assessment costs 1,200 RON and includes the scan, the on-the-spot interpretation, the psychological consultation and the PDF with recommendations. If you start a programme with us, the full amount is deducted.",
+        a: "You’ll find the price under Services & Pricing, for your clinic. The assessment includes the scan, the on-the-spot interpretation, the psychological consultation and the PDF with recommendations. If you start a programme with us, the full amount is deducted.",
       },
       { q: "Do I need a referral from my GP?", a: "No." },
       {

@@ -1,5 +1,6 @@
 "use client";
 
+import { useContact } from "@/components/layout/Location";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { L } from "@/components/ui/L";
 import { buttonClass } from "@/components/ui/primitives";
@@ -9,7 +10,6 @@ import { useLocale } from "@/components/layout/LocaleProvider";
 import { ConsentCheckbox, Honeypot, SubmitError, TextField } from "@/components/forms/fields";
 import { submitLead } from "@/lib/lead";
 import { isPlausiblePhone } from "@/lib/contact-validation";
-import { CLINIC } from "@/lib/site";
 import { OPEN_CHAT_EVENT } from "@/components/layout/MobileDock";
 
 /** Must match CONTACT_FORM_MARKER in lib/chat/knowledge.ts (server-only, so not imported here). */
@@ -26,6 +26,7 @@ type Msg = { role: "user" | "assistant"; content: string };
  * GoHighLevel like every other form.
  */
 export function ChatAssistant() {
+  const contact = useContact();
   const { dict, locale } = useLocale();
   const t = dict.chat;
   const [open, setOpen] = useState(false);
@@ -123,7 +124,7 @@ export function ChatAssistant() {
         // first screen is scrolled past, so they never sit on the hero's facts or main button.
         <div className={`fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-[56] flex flex-col items-end gap-3 transition duration-300 max-md:hidden sm:bottom-6 sm:right-6 print:hidden ${scrolled ? "" : "pointer-events-none translate-y-3 opacity-0"}`}>
           <a
-            href={CLINIC.whatsappHref}
+            href={contact.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={dict.common.whatsapp}
@@ -170,10 +171,10 @@ export function ChatAssistant() {
           </header>
 
           <div className="grid grid-cols-2 gap-2 border-b border-line bg-surface p-3">
-            <a href={CLINIC.phoneHref} className={buttonClass("outline", "md", "!min-h-11 !px-3 text-primary")}>
+            <a href={contact.phoneHref} className={buttonClass("outline", "md", "!min-h-11 !px-3 text-primary")}>
               {dict.common.callUs}
             </a>
-            <a href={CLINIC.whatsappHref} target="_blank" rel="noopener noreferrer" className={buttonClass("outline", "md", "!min-h-11 !px-3 text-primary")}>
+            <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className={buttonClass("outline", "md", "!min-h-11 !px-3 text-primary")}>
               WhatsApp
             </a>
           </div>
@@ -210,11 +211,11 @@ export function ChatAssistant() {
             {failed && (
               <Bubble role="assistant">
                 {t.error}{" "}
-                <a href={CLINIC.phoneHref} className="font-semibold text-primary underline">
-                  {CLINIC.phone}
+                <a href={contact.phoneHref} className="font-semibold text-primary underline">
+                  {contact.phone}
                 </a>{" "}
                 ·{" "}
-                <a href={CLINIC.whatsappHref} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline">
+                <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline">
                   WhatsApp
                 </a>
               </Bubble>
@@ -321,6 +322,7 @@ function inline(line: string, key: number): ReactNode[] {
 
 /** Call-back request shown inside the chat. Same consent + validation as every other form. */
 function CallbackForm({ transcript }: { transcript: string }) {
+  const contact = useContact();
   const { dict, locale } = useLocale();
   const t = dict.chat;
   const [name, setName] = useState("");
@@ -359,8 +361,8 @@ function CallbackForm({ transcript }: { transcript: string }) {
         <p className="font-display text-xl text-success">{t.sentTitle}</p>
         <p className="mt-1 text-ink-soft">
           {t.sentText}{" "}
-          <a href={CLINIC.phoneHref} className="font-semibold text-ink underline">
-            {CLINIC.phone}
+          <a href={contact.phoneHref} className="font-semibold text-ink underline">
+            {contact.phone}
           </a>
           .
         </p>

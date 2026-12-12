@@ -1,5 +1,6 @@
 "use client";
 
+import { useContact } from "@/components/layout/Location";
 import { useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { ConsentCheckbox, Honeypot, SubmitError, TextArea, TextField } from "@/components/forms/fields";
@@ -8,12 +9,12 @@ import { useLocale } from "@/components/layout/LocaleProvider";
 import { showDone, submitLead } from "@/lib/lead";
 import { isPlausiblePhone, isValidEmailShape } from "@/lib/contact-validation";
 import type { ContactContent } from "@/content/pages/contact";
-import { CLINIC } from "@/lib/site";
 
 type Errors = Partial<Record<"name" | "phone" | "email" | "consent", string>>;
 
 /** "Te sunăm noi" callback form → GHL (group `contact`, form `contact`). */
 export function ContactForm({ copy }: { copy: ContactContent["form"] }) {
+  const contact = useContact();
   const { locale, dict } = useLocale();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -59,7 +60,7 @@ export function ContactForm({ copy }: { copy: ContactContent["form"] }) {
     if (ok) requestAnimationFrame(() => showDone(doneRef.current));
     // A toast confirms it at the top of the screen too (Sonner), where nothing covers it.
     if (ok) toast.success(copy.successTitle, { description: copy.successText });
-    else toast.error(dict.form.error, { description: CLINIC.phone });
+    else toast.error(dict.form.error, { description: contact.phone });
   }
 
   if (status === "done") {

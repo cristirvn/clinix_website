@@ -30,10 +30,6 @@ export interface HowItWorksContent {
     eyebrow: string;
     title: string;
     text: string;
-    recommendedTitle: string;
-    /** Partner / referrer names. Empty → neutral placeholders are shown. */
-    recommendedBy: string[];
-    placeholderLabel: string;
     link: PageLink;
   };
   cta: CtaBandContent;
@@ -155,12 +151,8 @@ export const howItWorks: HowItWorksContent = {
   },
   about: {
     eyebrow: "Despre noi",
-    title: "Cine suntem și cine ne recomandă",
-    text: "Emmanuel CliniX e o clinică din București pentru sănătatea creierului. Măsurăm înainte să recomandăm, la fiecare pas.",
-    recommendedTitle: "Ne recomandă",
-    // TODO(owner): names / logos of the doctors, clinics or organisations that recommend you.
-    recommendedBy: [],
-    placeholderLabel: "[Logo partener real]",
+    title: "Cine suntem",
+    text: "Emmanuel CliniX e o clinică pentru sănătatea creierului. Măsurăm înainte să recomandăm, la fiecare pas.",
     link: { label: "Despre noi →", href: "/despre-noi" },
   },
   cta: {

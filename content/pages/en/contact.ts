@@ -4,7 +4,7 @@ export const CONTACT_EN: ContactContent = {
   seo: {
     title: "Contact",
     description:
-      "Emmanuel CliniX, 26 Pictor Alexandru Romano Street, Bucharest. Call us, message us on WhatsApp or leave your number and we'll call you.",
+      "Emmanuel CliniX. Call us, message us on WhatsApp or leave your number and we'll call you.",
   },
   eyebrow: "Contact",
   title: "Let's talk",

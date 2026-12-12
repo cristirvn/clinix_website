@@ -8,6 +8,8 @@ import { getDictionary } from "@/lib/dictionary";
 import type { Locale } from "@/lib/i18n";
 import { CLINIC } from "@/lib/site";
 import { CookieSettingsButton } from "@/components/layout/CookieConsent";
+import { LocationAddress } from "@/components/layout/LocationAddress";
+import { ContactLink, ContactPhone } from "@/components/layout/Location";
 
 const LINK = "inline-flex min-h-11 items-center py-1.5 text-on-dark/85 transition hover:text-on-dark hover:underline underline-offset-4";
 const HEAD = "mb-4 text-[0.875rem] font-semibold text-accent";
@@ -30,9 +32,12 @@ export function Footer({ locale }: { locale: Locale }) {
               {dict.nav.cta}
               <ArrowIcon className="transition-transform duration-300 group-hover:translate-x-1" />
             </ButtonLink>
-            <a href={CLINIC.phoneHref} className="inline-flex min-h-11 items-center justify-center gap-x-[0.3em] text-lg font-semibold text-on-dark/90 hover:underline sm:justify-start lg:justify-end">
-              {dict.common.callUs} · <span className="whitespace-nowrap">{CLINIC.phone}</span>
-            </a>
+            <ContactLink kind="phone" className="inline-flex min-h-11 items-center justify-center gap-x-[0.3em] text-lg font-semibold text-on-dark/90 hover:underline sm:justify-start lg:justify-end">
+              {dict.common.callUs} ·{" "}
+              <span className="whitespace-nowrap">
+                <ContactPhone />
+              </span>
+            </ContactLink>
           </div>
         </div>
 
@@ -83,14 +88,14 @@ export function Footer({ locale }: { locale: Locale }) {
             <h2 className={`${HEAD} font-body`}>{dict.footer.contact}</h2>
             <ul className="[overflow-wrap:anywhere]">
               <li>
-                <a href={CLINIC.phoneHref} className={`${LINK} font-semibold !text-on-dark`}>
-                  {CLINIC.phone}
-                </a>
+                <ContactLink kind="phone" className={`${LINK} font-semibold !text-on-dark`}>
+                  <ContactPhone />
+                </ContactLink>
               </li>
               <li>
-                <a href={CLINIC.whatsappHref} target="_blank" rel="noopener noreferrer" className={LINK}>
+                <ContactLink kind="whatsapp" className={LINK}>
                   {dict.common.whatsapp}
-                </a>
+                </ContactLink>
               </li>
               <li>
                 <a href={`mailto:${CLINIC.email}`} className={LINK}>
@@ -98,9 +103,7 @@ export function Footer({ locale }: { locale: Locale }) {
                 </a>
               </li>
               <li>
-                <a href={CLINIC.mapsHref} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  {CLINIC.address}
-                </a>
+                <LocationAddress className={LINK} />
               </li>
             </ul>
           </div>

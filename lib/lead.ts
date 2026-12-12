@@ -1,6 +1,7 @@
 "use client";
 
 import type { Locale } from "@/lib/i18n";
+import { captureUtm, getUtm } from "@/lib/utm";
 
 /**
  * Which GoHighLevel webhook a form goes to (see `.env.example`):
@@ -25,14 +26,19 @@ export interface LeadPayload {
   website?: string;
 }
 
-/** POST a lead to `/api/lead`. Resolves `true` on success. */
+/**
+ * POST a lead to `/api/lead`. Resolves `true` on success. The visit's ad tags
+ * (UTM, gclid, fbclid — `lib/utm.ts`) ride along as hidden fields.
+ */
 export async function submitLead(payload: LeadPayload): Promise<boolean> {
   try {
+    captureUtm();
     const res = await fetch("/api/lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...payload,
+        fields: { ...getUtm(), ...payload.fields },
         page: typeof window !== "undefined" ? window.location.href : "",
       }),
     });

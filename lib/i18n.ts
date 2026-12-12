@@ -53,6 +53,9 @@ const RO_TO_EN: Record<string, string> = {
   testimoniale: "testimonials",
   psihoterapeut: "psychotherapist",
   aparatura: "equipment",
+  // Locations (lib/locations.ts).
+  bucuresti: "bucharest",
+  londra: "london",
 };
 
 const EN_TO_RO: Record<string, string> = Object.fromEntries(
@@ -63,6 +66,16 @@ function splitPath(path: string): { segments: string[]; suffix: string } {
   const match = /^([^?#]*)(.*)$/.exec(path) ?? ["", path, ""];
   const segments = match[1].split("/").filter(Boolean);
   return { segments, suffix: match[2] };
+}
+
+/**
+ * `usePathname()` during the static render returns the rewritten path
+ * (`/ro/aparatura`); in the browser it is the public one (`/aparatura`).
+ * Client code that renders text from the path must drop the prefix, or the
+ * two renders differ (React hydration error #418).
+ */
+export function withoutLocalePrefix(path: string): string {
+  return path.replace(/^\/(ro|en)(?=\/|$)/, "") || "/";
 }
 
 /** Public URL path (either language) → internal Romanian path. */

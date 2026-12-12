@@ -5,8 +5,9 @@ import { EegLive } from "@/components/home/EegTrace";
 import { SpotRim } from "@/components/ui/PointerSpotlight";
 import type { HomeContent } from "@/content/pages/home";
 import type { Locale } from "@/lib/i18n";
-import { CLINIC } from "@/lib/site";
 import { getDictionary } from "@/lib/dictionary";
+import { LocationAddress } from "@/components/layout/LocationAddress";
+import { ContactLink, ContactPhone } from "@/components/layout/Location";
 
 /**
  * Section 8 — the close. One inset navy panel that mirrors the hero (lit
@@ -20,9 +21,8 @@ import { getDictionary } from "@/lib/dictionary";
 export function FinalCta({ final, locale }: { final: HomeContent["final"]; locale: Locale }) {
   const dict = getDictionary(locale);
   const reach = [
-    { href: CLINIC.phoneHref, icon: <PhoneIcon className="flex-none text-accent" />, label: CLINIC.phone, strong: true },
-    { href: CLINIC.whatsappHref, icon: <WhatsAppIcon className="flex-none text-accent" />, label: dict.common.whatsapp, strong: true, external: true },
-    { href: CLINIC.mapsHref, icon: <PinIcon className="flex-none text-accent" />, label: CLINIC.address, sr: `${final.address}: `, external: true },
+    { kind: "phone" as const, icon: <PhoneIcon className="flex-none text-accent" />, label: <ContactPhone /> },
+    { kind: "whatsapp" as const, icon: <WhatsAppIcon className="flex-none text-accent" />, label: dict.common.whatsapp },
   ];
   return (
     <section data-final-cta className="bg-bg px-2 pb-2 pt-4 sm:px-3 sm:pb-3 sm:pt-8">
@@ -52,20 +52,23 @@ export function FinalCta({ final, locale }: { final: HomeContent["final"]; local
               <p className="label px-2 text-accent">{final.reach}</p>
               <ul className="mt-2">
                 {reach.map((r) => (
-                  <li key={r.href}>
-                    <a
-                      href={r.href}
-                      {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className={`press flex min-h-12 items-center gap-3 rounded-[12px] px-2 py-2 transition-colors hover:bg-on-dark/10 ${r.strong ? "text-lg font-semibold" : "text-on-dark/90"}`}
+                  <li key={r.kind}>
+                    <ContactLink
+                      kind={r.kind}
+                      className="press flex min-h-12 items-center gap-3 rounded-[12px] px-2 py-2 text-lg font-semibold transition-colors hover:bg-on-dark/10"
                     >
                       {r.icon}
-                      <span>
-                        {r.sr && <span className="sr-only">{r.sr}</span>}
-                        {r.label}
-                      </span>
-                    </a>
+                      <span>{r.label}</span>
+                    </ContactLink>
                   </li>
                 ))}
+                <li className="flex min-h-12 items-center gap-3 px-2 py-2 text-on-dark/90">
+                  <PinIcon className="flex-none text-accent" />
+                  <span>
+                    <span className="sr-only">{final.address}: </span>
+                    <LocationAddress className="hover:underline" />
+                  </span>
+                </li>
               </ul>
             </div>
           </div>

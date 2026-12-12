@@ -100,7 +100,7 @@ export const lpSomnEn: LpSomnContent = {
       },
     ],
     priceLabel: "Everything above, in a single visit",
-    price: "1,200 RON",
+    priceLink: "See the price at your clinic",
     note: "The map and the PDF are yours to keep, whatever you decide to do next.",
   },
   results: {
@@ -148,7 +148,7 @@ export const lpSomnEn: LpSomnContent = {
     notItems: [
       "You're just looking for a quick prescription",
       "You want a guarantee that everything is solved after one visit",
-      "You can't come to a one-hour assessment at our clinic in Bucharest",
+      "You can't come to a one-hour assessment at our clinic",
       "The cost of the assessment is a problem right now",
     ],
   },
@@ -180,7 +180,7 @@ export const lpSomnEn: LpSomnContent = {
       { q: "How long before I see results?", a: "Usually 1–2 weeks." },
       {
         q: "How much does it cost?",
-        a: "The assessment costs 1,200 RON and includes the scan, on-the-spot interpretation, the psychological consultation and the PDF with recommendations. If you start a programme with us, the full amount is deducted.",
+        a: "You’ll find the price under Services & Pricing, for your clinic. The assessment includes the scan, on-the-spot interpretation, the psychological consultation and the PDF with recommendations. If you start a programme with us, the full amount is deducted.",
       },
       { q: "Do I need a GP referral?", a: "No." },
       {
@@ -241,8 +241,7 @@ export const lpSomnEn: LpSomnContent = {
         placeholder: "Sleeping pills, supplements, doctors, therapy... keep it short. It helps us know where to start.",
       },
       priceNote:
-        "The assessment costs 1,200 RON and includes the scan, on-the-spot interpretation, the psychological consultation and the PDF with recommendations. If you start a programme with us, the full amount is deducted.",
-      priceConfirm: "I have read and agree to this price.",
+        "The assessment includes the scan, on-the-spot interpretation, the psychological consultation and the PDF with recommendations. If you start a programme with us, the full amount is deducted.",
       consent: "I agree to be contacted about my application.",
       privacyLink: "Privacy policy",
       submit: "Send my application →",
@@ -258,7 +257,6 @@ export const lpSomnEn: LpSomnContent = {
         emailImplausible: "Please enter a real email address (not a test one).",
         situatie: "Choose the option that fits best.",
         durata: "Choose how long it has been going on, so we know where to start.",
-        pretOk: "You need to confirm you agree with the price before you can send the form.",
         consent: "Without this tick we're not allowed to reply to you.",
         form: "Something went wrong while sending. Please try once more, and if it still doesn't work, email us at contact@emmanuelclinix.ro.",
       },

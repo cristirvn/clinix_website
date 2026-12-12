@@ -9,7 +9,7 @@ export const CONDITIONS_RO: ConditionsContent = {
   seo: {
     title: "Cu ce te ajutăm",
     description:
-      "Anxietate, atacuri de panică, insomnie, burnout, concentrare, dispoziție, migrene, stres, dependențe și planșeu pelvin slăbit. Cum te putem ajuta la Emmanuel CliniX, în București.",
+      "Anxietate, atacuri de panică, insomnie, burnout, concentrare, dispoziție, migrene, stres, dependențe și planșeu pelvin slăbit. Cum te putem ajuta la Emmanuel CliniX.",
   },
   hero: {
     eyebrow: "Cu ce te ajutăm",

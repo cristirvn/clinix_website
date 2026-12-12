@@ -1,4 +1,5 @@
 import { CLINIC } from "@/lib/site";
+import { LOCATION_INFO } from "@/lib/locations";
 import { LOCALES, SITE_URLS, localizePath, type Locale } from "@/lib/i18n";
 import { getServiceList } from "@/content/services";
 import { conditionDescription, getConditions } from "@/content/conditions";
@@ -101,13 +102,14 @@ export function GET() {
   const head = [
     "# Emmanuel CliniX",
     "",
-    "> Applied neuroscience clinic in Bucharest, Romania. We measure before we recommend: every plan starts from BrainMap, a qEEG map of the brain's electrical activity. Non-invasive methods: neurofeedback, taVNS, tPBM, CES, psychotherapy, psychiatry and EmSella.",
+    "> Applied neuroscience clinic in Bucharest (Romania) and London (UK). We measure before we recommend: every plan starts from BrainMap, a qEEG map of the brain's electrical activity. Non-invasive methods: neurofeedback, taVNS, tPBM, CES, psychotherapy, psychiatry and EmSella.",
     "",
-    `- Address: ${CLINIC.address}, Romania`,
-    `- Phone / WhatsApp: ${CLINIC.phone}`,
+    `- Bucharest clinic: ${CLINIC.address}, Romania`,
+    `- London clinic: ${LOCATION_INFO.londra.address} · ${LOCATION_INFO.londra.phone}`,
+    `- Phone / WhatsApp (Bucharest): ${CLINIC.phone}`,
     `- Email: ${CLINIC.email}`,
     `- Websites: ${SITE_URLS.ro} (Română) · ${SITE_URLS.en} (English)`,
-    "- BrainMap visit: 1,200 RON — scan, on-the-spot interpretation, psychological consultation and a PDF with recommendations. No GP referral needed.",
+    "- BrainMap visit: 2,000 RON in Bucharest, £700 in London — scan, on-the-spot interpretation, psychological consultation and a PDF with recommendations. No GP referral needed.",
     "- BrainMap is an initial assessment tool, not a medical diagnosis. The online tests are self-assessment tools, not diagnoses. Nothing here replaces a medical consultation.",
     "",
   ].join("\n");

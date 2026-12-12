@@ -1,10 +1,9 @@
 import Image from "next/image";
 import { Section, SectionHead } from "@/components/ui/primitives";
-import { L } from "@/components/ui/L";
 import { Reveal } from "@/components/ui/Reveal";
 import { VideoPlayer } from "@/components/ui/VideoPlayer";
-import { PhotoPlaceholder, RecommendedStrip } from "@/components/pages/shared";
-import { CLINIC } from "@/lib/site";
+import { PhotoPlaceholder } from "@/components/pages/shared";
+import { LocationAddressWithMap } from "@/components/layout/LocationAddress";
 import type { AboutContent } from "@/content/pages/ro/about";
 
 /** Mission: one big statement on the left, two short paragraphs on the right. */
@@ -61,15 +60,17 @@ export function ClinicSpace({ content }: { content: AboutContent["space"] }) {
           ),
         )}
       </div>
-      <p className="mt-10 text-lg">
-        <span className="font-semibold">{CLINIC.address}</span>
-        <span className="mx-3 text-ink-soft" aria-hidden="true">
-          ·
-        </span>
-        <L href={CLINIC.mapsHref} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">
-          {content.mapsLabel}
-        </L>
-      </p>
+      <div className="mt-10 text-lg [&_address]:inline [&_address]:font-semibold">
+        <LocationAddressWithMap
+          mapLabel={content.mapsLabel}
+          separator={
+            <span className="mx-3 text-ink-soft" aria-hidden="true">
+              ·
+            </span>
+          }
+          linkClass="font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
+        />
+      </div>
     </Section>
   );
 }
@@ -86,15 +87,6 @@ export function Testimonials({ content }: { content: AboutContent["testimonials"
           </li>
         ))}
       </ul>
-    </Section>
-  );
-}
-
-export function RecommendedBy({ content }: { content: AboutContent["recommended"] }) {
-  return (
-    <Section tone="alt">
-      <h2 className="mb-8 text-3xl sm:text-4xl">{content.title}</h2>
-      <RecommendedStrip names={content.names} placeholderLabel={content.placeholderLabel} />
     </Section>
   );
 }

@@ -4,12 +4,12 @@ export const about: AboutContent = {
   seo: {
     title: "About us",
     description:
-      "Emmanuel CliniX — an applied neuroscience clinic in Bucharest. We measure before we recommend: we start from a map of your brain, not from guesswork.",
+      "Emmanuel CliniX — an applied neuroscience clinic. We measure before we recommend: we start from a map of your brain, not from guesswork.",
   },
   hero: {
     eyebrow: "About us",
     title: "We measure before we recommend",
-    lead: "A clinic in Bucharest for wellness, longevity and brain health.",
+    lead: "A clinic for wellness, longevity and brain health.",
     primary: { label: "Book a BrainMap →", href: "/brainmap" },
     secondary: { label: "Take the free test", href: "/chestionare" },
   },
@@ -45,7 +45,7 @@ export const about: AboutContent = {
   },
   space: {
     eyebrow: "The clinic",
-    title: "A calm place in Bucharest",
+    title: "A calm place",
     mapsLabel: "View on map →",
     photos: [
       { label: "A BrainMap scan: the brain map, explained on the spot", src: "/photos/brainmap-sesiune.webp" },
@@ -61,13 +61,6 @@ export const about: AboutContent = {
       { name: "Gabriela", video: "testimonialGabriela" },
       { name: "Paulina", video: "testimonialPaulina" },
     ],
-  },
-  recommended: {
-    eyebrow: "Who recommends us",
-    title: "Recommended by",
-    // TODO(owner): names / logos of the doctors, clinics or organisations that recommend you.
-    names: [],
-    placeholderLabel: "[Real partner logo]",
   },
   cta: {
     title: "Start with a map of your brain",

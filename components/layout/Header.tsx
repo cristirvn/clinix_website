@@ -9,9 +9,10 @@ import { ArrowIcon, ChevronIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui
 import { Logo } from "@/components/layout/Logo";
 import { NeuroFitMark } from "@/components/neurofit/brand";
 import { LangSwitch } from "@/components/layout/LangSwitch";
+import { LocationSegment, LocationSwitch, useContact, useLocation } from "@/components/layout/Location";
+import { isLocationPage, locationPath, parseLocationPath } from "@/lib/locations";
 import { useLocale } from "@/components/layout/LocaleProvider";
-import { CLINIC } from "@/lib/site";
-import { internalizePath } from "@/lib/i18n";
+import { internalizePath, withoutLocalePrefix } from "@/lib/i18n";
 import { NAV_ABOUT, NAV_MAIN, NAV_SERVICES, isActivePath } from "@/components/layout/nav";
 
 /** "Cum funcționează" is a dropdown: the visitor picks the service to read about. */
@@ -21,6 +22,21 @@ const EQUIPMENT_HREF = "/aparatura";
 const SERVICE_HREFS = [HOW_HREF, EQUIPMENT_HREF, ...NAV_SERVICES.map((s) => `/servicii/${s.slug}`)];
 const NAV_PLAIN = NAV_MAIN.filter((item) => item.href !== HOW_HREF);
 
+/** `/londra/echipa` counts as `/echipa` for the menu's "you are here" marks. */
+function menuPath(internal: string): string {
+  const here = parseLocationPath(internal);
+  return here ? `/${here.page}` : internal;
+}
+
+/** `/echipa` / `/tarife` → straight to the chosen clinic's page (skips the proxy redirect). */
+function useNavHref() {
+  const loc = useLocation();
+  return (href: string) => {
+    const page = href.replace(/^\/+/, "");
+    return loc && isLocationPage(page) ? locationPath(loc, page) : href;
+  };
+}
+
 /**
  * Site header. At the top of the page it is a plain white bar; once the page
  * scrolls it lifts into a floating glass "island" (rounded, blurred, a soft
@@ -29,13 +45,15 @@ const NAV_PLAIN = NAV_MAIN.filter((item) => item.href !== HOW_HREF);
  * menu opens as a bottom sheet (Vaul): drag it down or tap outside to close.
  */
 export function Header() {
+  const contact = useContact();
   const { dict } = useLocale();
-  const pathname = internalizePath(usePathname() ?? "/");
+  const pathname = menuPath(internalizePath(withoutLocalePrefix(usePathname() ?? "/")));
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    // On desktop the slim top line (44px) scrolls away first.
+    const onScroll = () => setScrolled(window.scrollY > (window.innerWidth >= 1280 ? 48 : 24));
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -54,6 +72,19 @@ export function Header() {
     }`;
 
   return (
+    <>
+    {/* Desktop: a slim top line with the phone, the clinic and the language (Dec 2026: the
+        clinic selector would not fit in the main bar at 1280px). It scrolls away; the bar stays. */}
+    <div className="hidden bg-bg text-ink xl:block">
+      <div className="mx-auto flex h-11 max-w-7xl items-center justify-end gap-2.5 px-8 text-sm">
+        <a href={contact.phoneHref} className="mr-2 inline-flex min-h-9 items-center gap-2 font-semibold text-ink-soft transition hover:text-primary">
+          <PhoneIcon size={15} className="text-primary" />
+          {contact.phone}
+        </a>
+        <LocationSwitch variant="small" />
+        <LangSwitch className="!min-h-9" />
+      </div>
+    </div>
     <header
       className={`sticky top-0 z-50 h-[var(--header-h)] text-ink transition-[background-color] duration-500 ${scrolled ? "bg-transparent" : "bg-bg"}`}
     >
@@ -80,21 +111,22 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-2.5 xl:flex">
-          <LangSwitch />
           <L href="/brainmap" className={buttonClass("cta", "md", "!min-h-11 whitespace-nowrap !px-5 !py-2.5 text-[0.95rem]")}>
             {dict.nav.cta}
           </L>
         </div>
 
-        <div className="flex items-center gap-2 xl:hidden">
+        <div className="flex items-center gap-1.5 sm:gap-2 xl:hidden">
+          <LocationSwitch variant="compact" />
           <LangSwitch />
-          <L href="/brainmap" className={buttonClass("cta", "md", "max-md:!hidden !min-h-11 !px-5 !py-2 text-[0.95rem]")}>
+          <L href="/brainmap" className={buttonClass("cta", "md", "max-lg:!hidden !min-h-11 !px-5 !py-2 text-[0.95rem]")}>
             {dict.nav.cta}
           </L>
           <MobileMenu pathname={pathname} open={open} onOpenChange={setOpen} />
         </div>
       </div>
     </header>
+    </>
   );
 }
 
@@ -267,7 +299,9 @@ function ServicesMenu({ pathname }: { pathname: string }) {
 
 /** "Despre noi" — the clinic's own pages + the phone number. */
 function AboutMenu({ pathname }: { pathname: string }) {
+  const contact = useContact();
   const { dict } = useLocale();
+  const navHref = useNavHref();
   return (
     <NavDisclosure
       label={dict.nav.about}
@@ -281,7 +315,7 @@ function AboutMenu({ pathname }: { pathname: string }) {
           return (
             <li key={item.key}>
               <L
-                href={item.href}
+                href={navHref(item.href)}
                 aria-current={current ? "page" : undefined}
                 className="group flex min-h-12 items-center justify-between gap-4 rounded-[10px] px-4 py-2.5 text-[1.02rem] font-medium transition hover:bg-bg-alt focus-visible:bg-bg-alt"
               >
@@ -296,13 +330,13 @@ function AboutMenu({ pathname }: { pathname: string }) {
         })}
       </ul>
       <a
-        href={CLINIC.phoneHref}
+        href={contact.phoneHref}
         className="mt-2 flex items-center justify-between gap-3 rounded-[10px] bg-bg-alt px-4 py-3.5 text-[0.95rem] transition hover:bg-line/60"
       >
         <span className="text-ink-soft">{dict.common.callUs}</span>
         <span className="flex items-center gap-2 font-semibold text-primary">
           <PhoneIcon size={17} />
-          {CLINIC.phone}
+          {contact.phone}
         </span>
       </a>
     </NavDisclosure>
@@ -317,7 +351,9 @@ function AboutMenu({ pathname }: { pathname: string }) {
  * Drag down, tap outside or Esc to close; focus is trapped while open.
  */
 function MobileMenu({ pathname, open, onOpenChange }: { pathname: string; open: boolean; onOpenChange: (open: boolean) => void }) {
+  const contact = useContact();
   const { dict, locale } = useLocale();
+  const navHref = useNavHref();
   const [aboutOpen, setAboutOpen] = useState(() => NAV_ABOUT.some((i) => isActivePath(pathname, i.href)));
   const aboutId = useId();
   const close = () => onOpenChange(false);
@@ -327,13 +363,13 @@ function MobileMenu({ pathname, open, onOpenChange }: { pathname: string; open: 
   return (
     <Drawer.Root open={open} onOpenChange={onOpenChange} repositionInputs={false}>
       <Drawer.Trigger
-        className="lg lg-tint flex h-11 items-center gap-2.5 rounded-full px-4 font-semibold sm:px-5"
+        className="lg lg-tint flex h-11 min-w-11 items-center justify-center gap-2.5 rounded-full px-3.5 font-semibold sm:px-5"
         aria-haspopup="dialog"
       >
         <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true">
           <path d="M0 1h18M0 6h18M0 11h18" stroke="currentColor" strokeWidth="1.8" />
         </svg>
-        <span className="text-[0.95rem]">{dict.nav.menu}</span>
+        <span className="text-[0.95rem] max-sm:sr-only">{dict.nav.menu}</span>
       </Drawer.Trigger>
       <Drawer.Portal>
         <Drawer.Overlay className="fixed inset-0 z-[70] bg-dark/55 backdrop-blur-[2px] xl:hidden" />
@@ -361,14 +397,17 @@ function MobileMenu({ pathname, open, onOpenChange }: { pathname: string; open: 
               <ArrowIcon />
             </L>
             <div className="grid grid-cols-2 gap-2.5">
-              <a href={CLINIC.phoneHref} className={buttonClass("outline", "md", "w-full !px-3 text-primary")}>
+              <a href={contact.phoneHref} className={buttonClass("outline", "md", "w-full !px-3 text-primary")}>
                 <PhoneIcon size={19} />
                 {dict.common.callUs}
               </a>
-              <a href={CLINIC.whatsappHref} target="_blank" rel="noopener noreferrer" className={buttonClass("outline", "md", "w-full !px-3 text-primary")}>
+              <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className={buttonClass("outline", "md", "w-full !px-3 text-primary")}>
                 <WhatsAppIcon size={20} />
                 WhatsApp
               </a>
+            </div>
+            <div className="pt-1.5">
+              <LocationSegment onChosen={close} />
             </div>
           </div>
           <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:px-8" aria-label={dict.nav.menu}>
@@ -415,7 +454,7 @@ function MobileMenu({ pathname, open, onOpenChange }: { pathname: string; open: 
                   {NAV_ABOUT.map((item) => (
                     <li key={item.key}>
                       <L
-                        href={item.href}
+                        href={navHref(item.href)}
                         onClick={close}
                         aria-current={isActivePath(pathname, item.href) ? "page" : undefined}
                         className="flex min-h-12 items-center gap-2.5 py-2 text-[1.05rem] font-medium text-ink-soft transition hover:text-ink aria-[current=page]:text-ink"

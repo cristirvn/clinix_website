@@ -1,13 +1,13 @@
 "use client";
 
+import { useContact } from "@/components/layout/Location";
 import { useEffect, useState } from "react";
 import { L } from "@/components/ui/L";
 import { buttonClass } from "@/components/ui/primitives";
 import { ChatIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/components/layout/LocaleProvider";
-import { internalizePath } from "@/lib/i18n";
-import { CLINIC } from "@/lib/site";
+import { withoutLocalePrefix, internalizePath } from "@/lib/i18n";
 
 /** Fired to open the assistant from anywhere (the chat widget listens for it). */
 export const OPEN_CHAT_EVENT = "ec:open-chat";
@@ -21,9 +21,10 @@ export const OPEN_CHAT_EVENT = "ec:open-chat";
  * `data-sticky-cta` makes the page leave room for it (app/globals.css).
  */
 export function MobileDock() {
+  const contact = useContact();
   const { dict } = useLocale();
   const [shown, setShown] = useState(false);
-  const onEquipment = internalizePath(usePathname() ?? "/") === "/aparatura";
+  const onEquipment = internalizePath(withoutLocalePrefix(usePathname() ?? "/")) === "/aparatura";
   const main = onEquipment ? { href: "/brainmap", label: dict.nav.cta } : { href: "/aparatura", label: dict.equipment.dock };
 
   useEffect(() => {
@@ -47,10 +48,10 @@ export function MobileDock() {
         aria-label={dict.nav.cta}
         className="mx-auto flex max-w-md items-center gap-1.5 rounded-full max-[400px]:gap-1 border border-line bg-bg/95 p-1.5 shadow-[var(--shadow-float)]"
       >
-        <a href={CLINIC.phoneHref} aria-label={`${dict.common.callUs}: ${CLINIC.phone}`} className={icon}>
+        <a href={contact.phoneHref} aria-label={`${dict.common.callUs}: ${contact.phone}`} className={icon}>
           <PhoneIcon size={20} />
         </a>
-        <a href={CLINIC.whatsappHref} target="_blank" rel="noopener noreferrer" aria-label={dict.common.whatsapp} className={`${icon} !text-success`}>
+        <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" aria-label={dict.common.whatsapp} className={`${icon} !text-success`}>
           <WhatsAppIcon size={22} />
         </a>
         <L href={main.href} tabIndex={shown ? undefined : -1} className={buttonClass("cta", "md", "btn-shine !min-h-[2.85rem] min-w-0 flex-1 !px-3 !py-1 text-[1.02rem] max-[400px]:!px-2")}>

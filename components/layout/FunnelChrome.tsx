@@ -12,7 +12,7 @@ import { CookieSettingsButton } from "@/components/layout/CookieConsent";
 export function FunnelHeader() {
   return (
     <header className="sticky top-0 z-50 h-[var(--header-h)] border-b border-line bg-bg/90 text-ink backdrop-blur-xl">
-      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-5 sm:gap-4 sm:px-8">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-5 sm:gap-4 sm:px-8">
         <L href="/" aria-label="Emmanuel CliniX">
           <Logo eager />
         </L>

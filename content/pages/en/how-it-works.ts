@@ -116,12 +116,8 @@ export const howItWorks: HowItWorksContent = {
   },
   about: {
     eyebrow: "About us",
-    title: "Who we are and who recommends us",
-    text: "Emmanuel CliniX is a clinic in Bucharest for brain health. We measure before we recommend, at every step.",
-    recommendedTitle: "Recommended by",
-    // TODO(owner): names / logos of the doctors, clinics or organisations that recommend you.
-    recommendedBy: [],
-    placeholderLabel: "[Real partner logo]",
+    title: "Who we are",
+    text: "Emmanuel CliniX is a clinic for brain health. We measure before we recommend, at every step.",
     link: { label: "About us →", href: "/despre-noi" },
   },
   cta: {

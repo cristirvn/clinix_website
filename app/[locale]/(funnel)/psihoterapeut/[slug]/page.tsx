@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { isLocale } from "@/lib/i18n";
 import { getDictionary } from "@/lib/dictionary";
 import { THERAPIST_SLUGS, getTherapist, getTherapistUi } from "@/content/therapists";
-import { getServiceTestimonials } from "@/lib/cms";
+import { getServiceTestimonials, getTeamBio } from "@/lib/cms";
 import { TherapistLanding } from "@/components/therapists/TherapistLanding";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbs, faqPage, therapistNode } from "@/components/seo/schema";
@@ -33,8 +33,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function TherapistPage({ params }: { params: Params }) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
-  const t = getTherapist(locale, slug);
-  if (!t) notFound();
+  const base = getTherapist(locale, slug);
+  if (!base) notFound();
+  // The "who is …" text can be rewritten from /admin → Echipa.
+  const bio = await getTeamBio(base.slug, locale);
+  const t = bio ? { ...base, about: { ...base.about, paragraphs: bio } } : base;
   const ui = getTherapistUi(locale);
   const dict = getDictionary(locale);
   const testimonials = await getServiceTestimonials(t.slug);

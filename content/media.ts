@@ -34,6 +34,9 @@ export const VIDEOS = {
   /** /psihoterapeut/<slug> — each psychotherapist's VSL at the top of their page. */
   therapistPatriciaVsl: { src: "", duration: "" },
   therapistAnielaVsl: { src: "", duration: "" },
+  /** /echipa/<slug> — the video on a team member's own page (set from /admin). */
+  teamCotorceanu: { src: "", duration: "" },
+  teamPetrescu: { src: "", duration: "" },
   /** /pentru-copii — short video for parents. */
   childrenIntro: { src: "", duration: "" },
   /** Testimonials (BrainMap LPs, home "who recommends us"). */
@@ -164,6 +167,13 @@ export const IMAGES = {
     src: "/photos/emsella.webp",
     alt: { ro: "Scaunul EmSella și consola lui, în clinică", en: "The EmSella chair and its console at the clinic" },
   },
+  /** /echipa — team portraits (replaceable from /admin; Marcela's comes later). */
+  teamCotorceanu: { src: "/photos/echipa/cristian-cotorceanu.webp", alt: { ro: "Cristian Florin Cotorceanu", en: "Cristian Florin Cotorceanu" } },
+  teamPatricia: { src: "/photos/echipa/patricia-cihodaru.webp", alt: { ro: "Patricia Cihodaru", en: "Patricia Cihodaru" } },
+  teamPetrescu: { src: "/photos/echipa/cristian-petrescu.webp", alt: { ro: "Dr. Cristian Petrescu", en: "Dr Cristian Petrescu" } },
+  teamTatiana: { src: "/photos/echipa/tatiana-dogaru.webp", alt: { ro: "Tatiana Dogaru", en: "Tatiana Dogaru" } },
+  teamMarcela: { src: "", alt: { ro: "Marcela", en: "Marcela" } },
+  teamAniela: { src: "/photos/echipa/aniela-sircu.webp", alt: { ro: "Aniela Sîrcu", en: "Aniela Sîrcu" } },
   /** /aparatura — one photo per device, set from /admin (empty until then). */
   equipmentBrainmap: { src: "", alt: { ro: "Casca BrainMap (qEEG) din clinică", en: "The BrainMap (qEEG) headset at the clinic" } },
   equipmentNeurofeedback: { src: "", alt: { ro: "Aparatul de neurofeedback din clinică", en: "The neurofeedback equipment at the clinic" } },

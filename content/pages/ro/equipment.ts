@@ -10,7 +10,7 @@ export const equipment: EquipmentContent = {
   seo: {
     title: "Aparatura — cum funcționează aparatele",
     description:
-      "BrainMap (qEEG), neurofeedback, taVNS, tPBM, CES și EmSella: ce face fiecare aparat, cum decurge o ședință și ce simți. Emmanuel CliniX, București.",
+      "BrainMap (qEEG), neurofeedback, taVNS, tPBM, CES și EmSella: ce face fiecare aparat, cum decurge o ședință și ce simți. Emmanuel CliniX.",
   },
   hero: {
     eyebrow: "Aparatura",

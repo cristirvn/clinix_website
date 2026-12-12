@@ -11,7 +11,7 @@ export const ARTICLES_PAGE_EN: ArticlesPageContent = {
   seo: {
     title: "Articles",
     description:
-      "Short, plain-English articles about the brain, sleep, anxiety, stress and BrainMap. From the Emmanuel CliniX team in Bucharest.",
+      "Short, plain-English articles about the brain, sleep, anxiety, stress and BrainMap. From the Emmanuel CliniX team.",
   },
   hero: {
     eyebrow: "Articles",

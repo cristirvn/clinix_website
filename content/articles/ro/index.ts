@@ -11,7 +11,7 @@ export const ARTICLES_PAGE_RO: ArticlesPageContent = {
   seo: {
     title: "Articole",
     description:
-      "Articole scurte, pe înțelesul tuturor, despre creier, somn, anxietate, stres și BrainMap. De la echipa Emmanuel CliniX, București.",
+      "Articole scurte, pe înțelesul tuturor, despre creier, somn, anxietate, stres și BrainMap. De la echipa Emmanuel CliniX.",
   },
   hero: {
     eyebrow: "Articole",

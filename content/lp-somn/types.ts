@@ -14,8 +14,8 @@ export interface LpSomnFormCopy {
   situatie: { label: string; placeholder: string; options: LpSomnOption[] };
   durata: { label: string; placeholder: string; options: LpSomnOption[] };
   incercat: { label: string; optional: string; placeholder: string };
+  /** What the evaluation includes (no price — prices only on "Servicii & Prețuri"). */
   priceNote: string;
-  priceConfirm: string;
   consent: string;
   /** Link label to the privacy policy shown under the consent line. */
   privacyLink: string;
@@ -32,7 +32,6 @@ export interface LpSomnFormCopy {
     emailImplausible: string;
     situatie: string;
     durata: string;
-    pretOk: string;
     consent: string;
     form: string;
   };
@@ -82,7 +81,8 @@ export interface LpSomnContent {
     title: string;
     items: Array<{ bold: string; text: string }>;
     priceLabel: string;
-    price: string;
+    /** Link to "Servicii & Prețuri" (no price on the LP — client, Dec 2026). */
+    priceLink: string;
     note: string;
   };
   results: {

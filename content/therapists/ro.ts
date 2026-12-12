@@ -50,9 +50,9 @@ export const THERAPISTS_RO: TherapistsLocale = {
       photo: "/photos/echipa/patricia-cihodaru.webp",
       video: "therapistPatriciaVsl",
       seo: {
-        title: "Patricia Cihodaru, psihoterapeut în București",
+        title: "Patricia Cihodaru, psihoterapeut",
         description:
-          "Psihoterapie cu Patricia Cihodaru la Emmanuel CliniX, în București. Peste 20 de ani de experiență cu adulți, copii și adolescenți. Programează o ședință.",
+          "Psihoterapie cu Patricia Cihodaru la Emmanuel CliniX. Peste 20 de ani de experiență cu adulți, copii și adolescenți. Programează o ședință.",
       },
       card: {
         short: "Face psihoterapie de peste 20 de ani. Lucrează cu adulți, adolescenți și copii.",
@@ -111,9 +111,9 @@ export const THERAPISTS_RO: TherapistsLocale = {
       photo: "/photos/echipa/aniela-sircu.webp",
       video: "therapistAnielaVsl",
       seo: {
-        title: "Aniela Sîrcu, psihoterapeut în București",
+        title: "Aniela Sîrcu, psihoterapeut",
         description:
-          "Psihoterapie cu Aniela Sîrcu la Emmanuel CliniX, în București: terapie cognitiv-comportamentală, de cuplu și familie. 20 de ani de experiență. Programează o ședință.",
+          "Psihoterapie cu Aniela Sîrcu la Emmanuel CliniX: terapie cognitiv-comportamentală, de cuplu și familie. 20 de ani de experiență. Programează o ședință.",
       },
       card: {
         short: "Lucrează de 20 de ani cu adolescenți, adulți și cupluri.",

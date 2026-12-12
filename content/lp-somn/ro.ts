@@ -100,7 +100,7 @@ export const lpSomnRo: LpSomnContent = {
       },
     ],
     priceLabel: "Tot ce e mai sus, într-o singură vizită",
-    price: "1.200 lei",
+    priceLink: "Vezi prețul pentru clinica ta",
     note: "Harta și PDF-ul rămân ale tale, indiferent ce alegi să faci mai departe.",
   },
   results: {
@@ -148,7 +148,7 @@ export const lpSomnRo: LpSomnContent = {
     notItems: [
       "Cauți o rețetă rapidă și atât",
       "Vrei garanția că totul se rezolvă după o singură vizită",
-      "Nu poți veni la o evaluare de o oră, în clinică, în București",
+      "Nu poți veni la o evaluare de o oră, în clinică",
       "Bugetul pentru evaluare e o problemă chiar acum",
     ],
   },
@@ -180,7 +180,7 @@ export const lpSomnRo: LpSomnContent = {
       { q: "Cât durează până văd rezultate?", a: "De obicei 1-2 săptămâni." },
       {
         q: "Cât costă?",
-        a: "Evaluarea costă 1.200 de lei și include scanarea, interpretarea pe loc, consultul psihologic și PDF-ul cu recomandări. Dacă începi un program cu noi, suma se scade integral.",
+        a: "Prețul îl găsești la Servicii & Prețuri, pentru clinica ta. Evaluarea include scanarea, interpretarea pe loc, consultul psihologic și PDF-ul cu recomandări. Dacă începi un program cu noi, suma se scade integral.",
       },
       { q: "Am nevoie de trimitere de la medicul de familie?", a: "Nu." },
       {
@@ -241,8 +241,7 @@ export const lpSomnRo: LpSomnContent = {
         placeholder: "Somnifere, suplimente, medici, terapie... scrie pe scurt. Ne ajută să știm de unde pornim.",
       },
       priceNote:
-        "Evaluarea costă 1.200 de lei și include scanarea, interpretarea pe loc, consultul psihologic și PDF-ul cu recomandări. Dacă începi un program cu noi, suma se scade integral.",
-      priceConfirm: "Am citit și sunt de acord cu acest preț.",
+        "Evaluarea include scanarea, interpretarea pe loc, consultul psihologic și PDF-ul cu recomandări. Dacă începi un program cu noi, suma se scade integral.",
       consent: "Sunt de acord să fiu contactat în legătură cu aplicarea mea.",
       privacyLink: "Politica de confidențialitate",
       submit: "Trimite aplicarea →",
@@ -258,7 +257,6 @@ export const lpSomnRo: LpSomnContent = {
         emailImplausible: "Introdu o adresă personală Gmail sau Yahoo validă (nu una de test).",
         situatie: "Alege varianta care se potrivește cel mai bine.",
         durata: "Alege de cât timp durează, ca să știm de unde pornim.",
-        pretOk: "Trebuie să confirmi că ești de acord cu prețul ca să poți trimite formularul.",
         consent: "Fără bifa asta nu avem voie să îți răspundem.",
         form: "Ceva n-a mers la trimitere. Mai încearcă o dată, iar dacă nu merge nici acum, scrie-ne la contact@emmanuelclinix.ro.",
       },

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ButtonLink, Container, HeroPanel, keepHyphenated } from "@/components/ui/primitives";
 import { Photo } from "@/components/ui/Photo";
 import { EegLive } from "@/components/home/EegTrace";
@@ -12,7 +13,18 @@ import type { CtaBandContent, PageHeroContent } from "@/content/pages/blocks";
  * no caption label (client: no eyebrows on page heroes), the H1 settling in word by word, one short lead, one obvious
  * next step (with the light sweep) + an optional photo in a raised frame.
  */
-export function PageHero({ content, image, locale }: { content: PageHeroContent; image?: ImageKey; locale?: Locale }) {
+export function PageHero({
+  content,
+  image,
+  locale,
+  after,
+}: {
+  content: PageHeroContent;
+  image?: ImageKey;
+  locale?: Locale;
+  /** Shown under the lead / buttons (e.g. the location switch on /<loc>/echipa). */
+  after?: ReactNode;
+}) {
   return (
     <HeroPanel>
       <div className={image ? "grid items-center gap-10 lg:grid-cols-12 lg:gap-16" : ""}>
@@ -33,6 +45,11 @@ export function PageHero({ content, image, locale }: { content: PageHeroContent;
                   {content.secondary.label}
                 </ButtonLink>
               )}
+            </div>
+          )}
+          {after && (
+            <div className="rise-in mt-10" style={{ animationDelay: "480ms" }}>
+              {after}
             </div>
           )}
         </div>
@@ -109,27 +126,5 @@ export function PhotoPlaceholder({
       </svg>
       <span className="px-4 text-center text-sm font-semibold">{label}</span>
     </div>
-  );
-}
-
-/**
- * "Recommended by" strip. With no names yet it shows four quiet placeholder
- * tiles, so the layout is final and only the content changes.
- */
-export function RecommendedStrip({ names, placeholderLabel }: { names: string[]; placeholderLabel: string }) {
-  const tiles = names.length ? names : Array.from({ length: 4 }, () => "");
-  return (
-    <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-      {tiles.map((name, i) => (
-        <li
-          key={name || i}
-          className={`flex min-h-20 items-center justify-center rounded-[var(--radius)] border px-4 py-5 text-center font-display text-xl ${
-            name ? "border-line bg-surface text-ink" : "border-dashed border-line text-ink-soft"
-          }`}
-        >
-          {name || <span className="font-body text-sm font-semibold opacity-70">{placeholderLabel}</span>}
-        </li>
-      ))}
-    </ul>
   );
 }

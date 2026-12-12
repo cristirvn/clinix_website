@@ -10,7 +10,7 @@ import { CLINIC } from "@/lib/site";
 import type { LpEmsellaContent } from "@/content/lp-emsella/types";
 
 type Errors = Partial<
-  Record<"name" | "age" | "phone" | "email" | "situatie" | "durata" | "contraindicatii" | "pretOk" | "consent" | "form", string>
+  Record<"name" | "age" | "phone" | "email" | "situatie" | "durata" | "contraindicatii" | "consent" | "form", string>
 >;
 type Contact = { name: string; phone: string; email: string };
 
@@ -60,7 +60,6 @@ export function EmsellaApply({ form: t, calendar: cal }: { form: LpEmsellaConten
   const [website, setWebsite] = useState("");
   const [consent, setConsent] = useState(false);
   const [contraindicatii, setContraindicatii] = useState(false);
-  const [pretOk, setPretOk] = useState(false);
   const [contact, setContact] = useState<Contact | null>(null);
   const [preferPhone, setPreferPhone] = useState(false);
   const [phonePrefSent, setPhonePrefSent] = useState(false);
@@ -95,7 +94,6 @@ export function EmsellaApply({ form: t, calendar: cal }: { form: LpEmsellaConten
     if (!situatie) fe.situatie = t.errors.situatie;
     if (!durata) fe.durata = t.errors.durata;
     if (!contraindicatii) fe.contraindicatii = t.errors.contraindicatii;
-    if (!pretOk) fe.pretOk = t.errors.pretOk;
     if (!consent) fe.consent = t.errors.consent;
     if (Object.keys(fe).length > 0) {
       setErrors(fe);
@@ -119,7 +117,6 @@ export function EmsellaApply({ form: t, calendar: cal }: { form: LpEmsellaConten
         situatie,
         durata,
         fara_contraindicatii: "da",
-        pret_confirmat: "da",
         consimtamant: "da",
         ...(incercat ? { incercat } : {}),
       },
@@ -222,7 +219,7 @@ export function EmsellaApply({ form: t, calendar: cal }: { form: LpEmsellaConten
     );
   }
 
-  const canSubmit = consent && contraindicatii && pretOk && status !== "submitting";
+  const canSubmit = consent && contraindicatii && status !== "submitting";
 
   return (
     <form onSubmit={handleSubmit} noValidate className="relative space-y-6">
@@ -292,10 +289,6 @@ export function EmsellaApply({ form: t, calendar: cal }: { form: LpEmsellaConten
       <div className="space-y-5 rounded-[var(--radius)] border border-line bg-bg-alt p-5 sm:p-6">
         <Check checked={contraindicatii} onChange={setContraindicatii} error={errors.contraindicatii}>
           {t.contraindicatii}
-        </Check>
-        <p className="border-t border-line pt-5 font-semibold">{t.priceNote}</p>
-        <Check checked={pretOk} onChange={setPretOk} error={errors.pretOk}>
-          {t.pretOk}
         </Check>
         <Check checked={consent} onChange={setConsent} error={errors.consent}>
           {t.consent}

@@ -41,6 +41,9 @@ export const VIDEO_SLOTS: Record<VideoKey, VideoSlot> = {
   therapistPatriciaVsl: { label: "Video principal — Patricia Cihodaru (VSL)", where: "/psihoterapeut/patricia-cihodaru", href: "/psihoterapeut/patricia-cihodaru" },
   therapistAnielaVsl: { label: "Video principal — Aniela Sîrcu (VSL)", where: "/psihoterapeut/aniela-sircu", href: "/psihoterapeut/aniela-sircu" },
 
+  teamCotorceanu: { label: "Video — Cristian Florin Cotorceanu", where: "Pagina lui din Echipă", href: "/echipa/cristian-cotorceanu" },
+  teamPetrescu: { label: "Video — Dr. Cristian Petrescu", where: "Pagina lui din Echipă", href: "/echipa/cristian-petrescu" },
+
   childrenIntro: { label: "Video pentru părinți", where: "Pentru copii", href: "/pentru-copii" },
   serviceConsult: { label: "Video despre consult", where: "Cum funcționează", href: "/cum-functioneaza" },
 
@@ -70,7 +73,7 @@ export const VIDEO_GROUPS: Array<{ title: string; keys: VideoKey[] }> = [
     title: "Landing page Somn B",
     keys: ["lpSomnBCaseStudy", "lpSomnBHowWeWork", "lpSomnBTestimonialMihaela", "lpSomnBTestimonialBogdan", "lpSomnBTestimonialCorina"],
   },
-  { title: "Psihoterapeuți", keys: ["therapistPatriciaVsl", "therapistAnielaVsl"] },
+  { title: "Psihoterapeuți și echipă", keys: ["therapistPatriciaVsl", "therapistAnielaVsl", "teamCotorceanu", "teamPetrescu"] },
   { title: "Alte pagini", keys: ["childrenIntro", "serviceConsult"] },
   {
     title: "Pagini de servicii",
@@ -111,6 +114,13 @@ export const IMAGE_SLOTS: Record<ImageKey, ImageSlot> = {
   sleep: { label: "Om treaz în pat, noaptea", where: "Articolul despre somn", href: "/articole" },
   heroBrain: { label: "Creierul luminos (landing pages BrainMap)", where: BRAINMAP_LPS, href: "/brainmap" },
 
+  teamCotorceanu: { label: "Portret — Cristian Florin Cotorceanu", where: "Echipă, pagina lui", href: "/echipa" },
+  teamPatricia: { label: "Portret — Patricia Cihodaru", where: "Echipă", href: "/echipa" },
+  teamPetrescu: { label: "Portret — Dr. Cristian Petrescu", where: "Echipă, pagina lui", href: "/echipa" },
+  teamTatiana: { label: "Portret — Tatiana Dogaru", where: "Echipă (București)", href: "/bucuresti/echipa" },
+  teamMarcela: { label: "Portret — Marcela", where: "Echipă (Londra)", href: "/londra/echipa" },
+  teamAniela: { label: "Portret — Aniela Sîrcu", where: "Echipă", href: "/echipa" },
+
   equipmentBrainmap: { label: "Fotografie aparat BrainMap · qEEG", where: "Pagina Aparatură (secțiunea BrainMap)", href: "/aparatura#brainmap" },
   equipmentNeurofeedback: { label: "Fotografie aparat Neurofeedback", where: "Pagina Aparatură (secțiunea Neurofeedback)", href: "/aparatura#neurofeedback" },
   equipmentTavns: { label: "Fotografie aparat taVNS", where: "Pagina Aparatură (secțiunea taVNS)", href: "/aparatura#tavns" },
@@ -125,6 +135,7 @@ export const IMAGE_GROUPS: Array<{ title: string; keys: ImageKey[] }> = [
     title: "Pagina Aparatură",
     keys: ["equipmentBrainmap", "equipmentNeurofeedback", "equipmentTavns", "equipmentTpbm", "equipmentCes", "equipmentEmsella"],
   },
+  { title: "Echipa", keys: ["teamCotorceanu", "teamPatricia", "teamPetrescu", "teamTatiana", "teamMarcela", "teamAniela"] },
   { title: "Prima pagină", keys: ["homeHero", "helmet", "consult", "scan"] },
   { title: "Cardurile de servicii", keys: ["neurofeedback", "tavns", "tpbm", "portrait", "emsella"] },
   { title: "Sus pe paginile interioare", keys: ["consultWarm", "consultCouch", "consultDesk"] },

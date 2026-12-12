@@ -2,9 +2,9 @@ import type { HomeContent } from "@/content/pages/home";
 
 export const HOME_RO: HomeContent = {
   seo: {
-    title: "Emmanuel CliniX — Wellness și longevitate pentru creier, în București",
+    title: "Emmanuel CliniX — Wellness și longevitate pentru creier",
     description:
-      "Vezi cum lucrează creierul tău cu BrainMap, în 30 de minute, apoi antrenează-l cu metode non-invazive, aici în București.",
+      "Vezi cum lucrează creierul tău cu BrainMap, în 30 de minute, apoi antrenează-l cu metode non-invazive.",
   },
   hero: {
     eyebrow: "Wellness pentru creier",
@@ -111,7 +111,7 @@ export const HOME_RO: HomeContent = {
       },
       {
         q: "Cât costă?",
-        a: "Evaluarea costă 1.200 de lei și include scanarea, interpretarea pe loc, consultul psihologic și PDF-ul cu recomandări. Dacă începi un program cu noi, suma se scade integral.",
+        a: "Prețul îl găsești la Servicii & Prețuri, pentru clinica ta. Evaluarea include scanarea, interpretarea pe loc, consultul psihologic și PDF-ul cu recomandări. Dacă începi un program cu noi, suma se scade integral.",
       },
       { q: "Am nevoie de trimitere de la medicul de familie?", a: "Nu." },
       {

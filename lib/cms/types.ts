@@ -2,6 +2,7 @@ import { SERVICE_SLUGS, type ServiceSlug } from "@/content/services/types";
 import { THERAPIST_SLUGS, type TherapistSlug } from "@/content/therapists/types";
 import { IMAGES, VIDEOS, type ImageKey, type VideoKey } from "@/content/media";
 import { DEVICE_TEXT_FIELDS, isDeviceId, type DeviceCopy, type DeviceId, type DeviceTextField } from "@/content/pages/equipment";
+import { isTeamBioId, type TeamBioId } from "@/content/team";
 
 /**
  * Content the clinic edits itself in `/admin` (no deploy needed):
@@ -14,7 +15,10 @@ import { DEVICE_TEXT_FIELDS, isDeviceId, type DeviceCopy, type DeviceId, type De
  *  - any photo on the site (every key in `content/media.ts` IMAGES), uploaded
  *    from /admin (Vercel Blob) or linked;
  *  - the text of each device on /aparatura (optional, per field and language;
- *    an empty field keeps the copy from `content/pages/{ro,en}/equipment.ts`).
+ *    an empty field keeps the copy from `content/pages/{ro,en}/equipment.ts`);
+ *  - the description on a team member's own page (`content/team.ts`), per
+ *    language; empty keeps the site's text;
+ *  - the link of each Google review card (`content/reviews.ts`) to the review itself.
  *
  * Everything else on the site still lives in `content/`.
  */
@@ -70,6 +74,10 @@ export interface CmsData {
   images: Partial<Record<ImageKey, string>>;
   /** /aparatura text overrides, by device. */
   equipment: Partial<Record<DeviceId, DeviceTextOverride>>;
+  /** A team member's page description (paragraphs separated by a new line), by member. */
+  team: Partial<Record<TeamBioId, Bilingual>>;
+  /** Google review card → the review's own link on Google, by review index ("0", "1", "2"). */
+  reviews: Record<string, string>;
   /** In display order. */
   testimonials: CmsTestimonial[];
   /**
@@ -81,7 +89,10 @@ export interface CmsData {
   updatedAt: string | null;
 }
 
-export const EMPTY_CMS: CmsData = { media: {}, images: {}, equipment: {}, testimonials: [], seeded: false, updatedAt: null };
+export const EMPTY_CMS: CmsData = { media: {}, images: {}, equipment: {}, team: {}, reviews: {}, testimonials: [], seeded: false, updatedAt: null };
+
+/** Max length of a team member's page description (per language). */
+export const TEAM_BIO_MAX = 3000;
 
 export const isServiceSlug = (v: unknown): v is ServiceSlug =>
   typeof v === "string" && (SERVICE_SLUGS as readonly string[]).includes(v);
@@ -136,6 +147,18 @@ export function normalizeDeviceText(raw: unknown): DeviceTextOverride {
   return out;
 }
 
+/** Any https link (a Google review link). Empty string = "none". */
+export function isAcceptedLink(url: string): boolean {
+  if (!url) return true;
+  if (url.length > 500) return false;
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" && Boolean(u.hostname);
+  } catch {
+    return false;
+  }
+}
+
 /** Accepts YouTube, Vimeo or a direct https video file. Empty string = "no video". */
 export function isAcceptedVideoUrl(url: string): boolean {
   if (!url) return true;
@@ -186,6 +209,23 @@ export function normalizeCms(raw: unknown): CmsData {
     }
   }
 
+  const team: CmsData["team"] = {};
+  if (r.team && typeof r.team === "object") {
+    for (const [k, v] of Object.entries(r.team as Record<string, unknown>)) {
+      if (!isTeamBioId(k)) continue;
+      const b = bi(v, TEAM_BIO_MAX);
+      if (b.ro || b.en) team[k] = b;
+    }
+  }
+
+  const reviews: CmsData["reviews"] = {};
+  if (r.reviews && typeof r.reviews === "object") {
+    for (const [k, v] of Object.entries(r.reviews as Record<string, unknown>)) {
+      const url = str(v, 500);
+      if (/^\d{1,2}$/.test(k) && url && isAcceptedLink(url)) reviews[k] = url;
+    }
+  }
+
   const testimonials: CmsTestimonial[] = [];
   if (Array.isArray(r.testimonials)) {
     for (const t of r.testimonials as Array<Record<string, unknown>>) {
@@ -213,7 +253,16 @@ export function normalizeCms(raw: unknown): CmsData {
     }
   }
 
-  return { media, images, equipment, testimonials, seeded: r.seeded === true, updatedAt: typeof r.updatedAt === "string" ? r.updatedAt : null };
+  return {
+    media,
+    images,
+    equipment,
+    team,
+    reviews,
+    testimonials,
+    seeded: r.seeded === true,
+    updatedAt: typeof r.updatedAt === "string" ? r.updatedAt : null,
+  };
 }
 
 /**

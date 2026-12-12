@@ -4,44 +4,38 @@ import { ArrowIcon, PhoneIcon, PinIcon } from "@/components/ui/icons";
 import { LangSwitch } from "@/components/layout/LangSwitch";
 import { CookieSettingsButton } from "@/components/layout/CookieConsent";
 import { NeuroFitWordmark } from "@/components/neurofit/brand";
+import { ApplyButton } from "@/components/neurofit/NeuroFitApply";
 import type { NeuroFitContent } from "@/content/neurofit";
 import { getDictionary } from "@/lib/dictionary";
 import type { Locale } from "@/lib/i18n";
 import { CLINIC } from "@/lib/site";
 
 /**
- * NeuroFit's own header: its wordmark, three anchors on this page, a quiet
- * way back to the clinic site, language, and the one gold action. No clinic
- * menu, so the page feels like a separate, private place.
+ * NeuroFit's own sticky header (client, Dec 2026): the wordmark, three
+ * anchors — Planuri · Cum funcționează · Întrebări — and the one gold
+ * "Aplică" button, which opens the application. Nothing else: no clinic
+ * menu, so the page feels like a separate, private place. (Language and the
+ * way back to the clinic site are in the footer.)
  */
-export function NeuroFitHeader({ nav }: { nav: NeuroFitContent["nav"] }) {
+export function NeuroFitHeader({ nav, home }: { nav: NeuroFitContent["nav"]; home: string }) {
   return (
     <header className="sticky top-0 z-50 h-[var(--header-h)] border-b border-line bg-bg/85 text-ink backdrop-blur-xl">
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-2 px-5 sm:gap-4 sm:px-8">
         {/* The logo takes the visitor back to the clinic's main site. */}
-        <L href="/" aria-label={nav.back} className="flex-none">
+        {/* The logo takes the visitor back to the clinic's main site. */}
+        <L href="/" aria-label={home} className="flex-none">
           <NeuroFitWordmark />
         </L>
 
-        <nav aria-label={nav.label} className="hidden items-center gap-9 lg:flex">
+        <nav aria-label={nav.label} className="hidden items-center gap-10 lg:flex">
           {nav.items.map((item) => (
             <a key={item.href} href={item.href} className="py-2 text-[0.95rem] font-medium text-ink-soft transition hover:text-ink">
               {item.label}
             </a>
           ))}
-          <L href="/" className="flex items-center gap-1.5 py-2 text-[0.95rem] font-medium text-ink-soft transition hover:text-ink">
-            {nav.back}
-            <ArrowIcon size={14} className="-rotate-45" />
-          </L>
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <LangSwitch />
-          <a href="#rezerva" className={buttonClass("cta", "md", "!min-h-11 !px-4 !py-2 text-[0.95rem] sm:!px-6")}>
-            <span className="sm:hidden">{nav.ctaShort}</span>
-            <span className="hidden sm:inline">{nav.cta}</span>
-          </a>
-        </div>
+        <ApplyButton className={buttonClass("cta", "md", "!min-h-11 !px-6 !py-2 text-[0.95rem] sm:!px-8")}>{nav.cta}</ApplyButton>
       </div>
     </header>
   );
@@ -57,10 +51,13 @@ export function NeuroFitFooter({ footer, locale }: { footer: NeuroFitContent["fo
         <div className="space-y-4 lg:col-span-5">
           <NeuroFitWordmark />
           <p className="max-w-sm text-ink-soft">{footer.line}</p>
-          <L href="/" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
-            {footer.back}
-            <ArrowIcon size={15} />
-          </L>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <L href="/" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
+              {footer.back}
+              <ArrowIcon size={15} />
+            </L>
+            <LangSwitch />
+          </div>
         </div>
         <ul className="space-y-1 lg:col-span-4">
           <li>

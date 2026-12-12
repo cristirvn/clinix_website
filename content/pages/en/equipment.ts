@@ -9,7 +9,7 @@ export const equipment: EquipmentContent = {
   seo: {
     title: "Our equipment — how each device works",
     description:
-      "BrainMap (qEEG), neurofeedback, taVNS, tPBM, CES and EmSella: what each device does, how a session goes and what you feel. Emmanuel CliniX, Bucharest.",
+      "BrainMap (qEEG), neurofeedback, taVNS, tPBM, CES and EmSella: what each device does, how a session goes and what you feel. Emmanuel CliniX.",
   },
   hero: {
     eyebrow: "Equipment",

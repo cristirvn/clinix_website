@@ -1307,3 +1307,32 @@ html:has(.nf-page) .site-loader {
     filter: none;
   }
 }
+
+/*
+ * NeuroFit application dialog (components/neurofit/NeuroFitApply.tsx):
+ * the page behind it stays still, and each step slides softly in.
+ */
+html.nf-locked {
+  overflow: hidden;
+}
+@keyframes nf-step-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+.nf-step-in {
+  animation: nf-step-in 0.32s var(--ease-out) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-step-in {
+    animation: none;
+  }
+}
+/* Dialogs (NeuroFit application, the "choose your clinic" screen): no browser frame or outline. */
+dialog.nf-apply,
+dialog.location-gate {
+  border: 0;
+  outline: none;
+  color: inherit;
+}

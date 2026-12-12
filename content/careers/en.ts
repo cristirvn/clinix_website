@@ -5,7 +5,7 @@ export const CAREERS_EN: CareersContent = {
   seo: {
     title: "Careers",
     description:
-      "Work with us at Emmanuel CliniX, an applied neuroscience clinic in Bucharest. Open roles and how to send us your CV.",
+      "Work with us at Emmanuel CliniX, an applied neuroscience clinic. Open roles and how to send us your CV.",
   },
   hero: {
     eyebrow: "Careers",

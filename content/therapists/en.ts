@@ -49,9 +49,9 @@ export const THERAPISTS_EN: TherapistsLocale = {
       photo: "/photos/echipa/patricia-cihodaru.webp",
       video: "therapistPatriciaVsl",
       seo: {
-        title: "Patricia Cihodaru, psychotherapist in Bucharest",
+        title: "Patricia Cihodaru, psychotherapist",
         description:
-          "Psychotherapy with Patricia Cihodaru at Emmanuel CliniX in Bucharest. Over 20 years’ experience with adults, children and teenagers. Book a session.",
+          "Psychotherapy with Patricia Cihodaru at Emmanuel CliniX. Over 20 years’ experience with adults, children and teenagers. Book a session.",
       },
       card: {
         short: "Has practised psychotherapy for over 20 years. Works with adults, teenagers and children.",
@@ -110,9 +110,9 @@ export const THERAPISTS_EN: TherapistsLocale = {
       photo: "/photos/echipa/aniela-sircu.webp",
       video: "therapistAnielaVsl",
       seo: {
-        title: "Aniela Sîrcu, psychotherapist in Bucharest",
+        title: "Aniela Sîrcu, psychotherapist",
         description:
-          "Psychotherapy with Aniela Sîrcu at Emmanuel CliniX in Bucharest: cognitive-behavioural, couple and family therapy. 20 years’ experience. Book a session.",
+          "Psychotherapy with Aniela Sîrcu at Emmanuel CliniX: cognitive-behavioural, couple and family therapy. 20 years’ experience. Book a session.",
       },
       card: {
         short: "Has worked with teenagers, adults and couples for 20 years.",

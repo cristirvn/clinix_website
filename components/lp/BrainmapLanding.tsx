@@ -3,6 +3,8 @@ import { Container, Eyebrow, Faq, Section, SectionHead, buttonClass, HeroPanel, 
 import { Reveal } from "@/components/ui/Reveal";
 import { VideoPlayer } from "@/components/ui/VideoPlayer";
 import { Photo } from "@/components/ui/Photo";
+import { L } from "@/components/ui/L";
+import { ArrowIcon } from "@/components/ui/icons";
 import { FunnelFooter } from "@/components/layout/FunnelChrome";
 import { BrainmapForm } from "@/components/lp/BrainmapForm";
 import { Testimonials } from "@/components/lp/Testimonials";
@@ -183,9 +185,12 @@ export function BrainmapLanding({
               </li>
             ))}
           </ul>
-          <div className="flex flex-col gap-2 bg-dark p-6 text-on-dark sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <span className="text-on-dark-soft">{f.visit.totalLabel}</span>
-            <span className="font-display text-5xl sm:text-6xl">{f.visit.price}</span>
+          <div data-tone="dark" className="flex flex-col gap-3 bg-dark p-6 text-on-dark sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <span className="text-lg text-on-dark-soft">{f.visit.totalLabel}</span>
+            <L href="/tarife" className="link-draw inline-flex min-h-11 items-center gap-2 self-start font-semibold text-on-dark sm:self-center">
+              {f.visit.priceLink}
+              <ArrowIcon size={18} />
+            </L>
           </div>
         </div>
         <p className="mt-6 text-center text-ink-soft">{f.visit.keep}</p>

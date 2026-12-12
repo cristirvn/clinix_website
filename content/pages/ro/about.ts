@@ -1,7 +1,7 @@
 import type { CtaBandContent, PageHeroContent, PageSeo } from "@/content/pages/blocks";
 import type { VideoKey } from "@/content/media";
 
-/** `/despre-noi` — mission, what makes the clinic different, the space, testimonials, recommended-by. */
+/** `/despre-noi` — mission, what makes the clinic different, the space, testimonials. */
 export interface AboutContent {
   seo: PageSeo;
   hero: PageHeroContent;
@@ -30,13 +30,6 @@ export interface AboutContent {
     lead?: string;
     items: Array<{ name: string; video: VideoKey }>;
   };
-  recommended: {
-    eyebrow: string;
-    title: string;
-    /** Partner / referrer names. Empty → neutral placeholders are shown. */
-    names: string[];
-    placeholderLabel: string;
-  };
   cta: CtaBandContent;
 }
 
@@ -44,12 +37,12 @@ export const about: AboutContent = {
   seo: {
     title: "Despre noi",
     description:
-      "Emmanuel CliniX — clinică de neuroștiință aplicată din București. Măsurăm înainte să recomandăm: pornim de la harta creierului tău, nu de la presupuneri.",
+      "Emmanuel CliniX — clinică de neuroștiință aplicată. Măsurăm înainte să recomandăm: pornim de la harta creierului tău, nu de la presupuneri.",
   },
   hero: {
     eyebrow: "Despre noi",
     title: "Măsurăm înainte să recomandăm",
-    lead: "O clinică din București pentru wellness, longevitate și sănătatea creierului.",
+    lead: "O clinică pentru wellness, longevitate și sănătatea creierului.",
     primary: { label: "Programează BrainMap →", href: "/brainmap" },
     secondary: { label: "Fă testul gratuit", href: "/chestionare" },
   },
@@ -85,7 +78,7 @@ export const about: AboutContent = {
   },
   space: {
     eyebrow: "Clinica",
-    title: "Un loc liniștit, în București",
+    title: "Un loc liniștit",
     mapsLabel: "Vezi pe hartă →",
     photos: [
       { label: "Scanare BrainMap: harta creierului, explicată pe loc", src: "/photos/brainmap-sesiune.webp" },
@@ -101,13 +94,6 @@ export const about: AboutContent = {
       { name: "Gabriela", video: "testimonialGabriela" },
       { name: "Paulina", video: "testimonialPaulina" },
     ],
-  },
-  recommended: {
-    eyebrow: "Cine ne recomandă",
-    title: "Ne recomandă",
-    // TODO(owner): names / logos of the doctors, clinics or organisations that recommend you.
-    names: [],
-    placeholderLabel: "[Logo partener real]",
   },
   cta: {
     title: "Începe cu harta creierului tău",

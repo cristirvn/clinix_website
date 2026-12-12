@@ -113,7 +113,7 @@ export const lpEmsellaRo: LpEmsellaContent = {
     steps: [
       { title: "Completezi formularul", text: "Un minut. Ne spui care e situația ta." },
       { title: "Te sunăm noi", text: "Verificăm câteva lucruri și facem programarea la telefon." },
-      { title: "Vii la prima ședință", text: "28 de minute pe scaun, în clinică, în București." },
+      { title: "Vii la prima ședință", text: "28 de minute pe scaun, în clinică." },
       { title: "Simți dacă mușchiul răspunde", text: "Chiar acolo, pe scaun. Nu aștepți săptămâni ca să afli." },
     ],
   },
@@ -138,11 +138,7 @@ export const lpEmsellaRo: LpEmsellaContent = {
       { lead: "Intensitate reglată pentru tine.", text: "Se ajustează la fiecare ședință, după cum răspunzi." },
       { lead: "Fără perioadă de recuperare.", text: "Te ridici și îți continui ziua imediat." },
     ],
-    prices: [
-      { label: "O ședință", amount: "250 lei" },
-      { label: "Pachet 5 ședințe", amount: "1.150 lei" },
-      { label: "Pachet 10 ședințe", amount: "2.000 lei" },
-    ],
+    priceLink: "Vezi prețurile pentru clinica ta",
     notes: [
       "De obicei e nevoie de mai multe ședințe, pentru că vorbim despre antrenament muscular, nu despre o intervenție. Un mușchi nu se întărește dintr-o dată. Recomandăm cel puțin 10 ședințe ca antrenamentul să aibă efect.",
       "Nu trebuie să iei pachetul de 10 din prima. Poți începe cu o ședință, poți lua pachetul de 5 și îl continui după, sau poți merge direct pe 10.",
@@ -191,7 +187,7 @@ export const lpEmsellaRo: LpEmsellaContent = {
       { q: "Cât durează o ședință?", a: "28 de minute. Nu ai nevoie de timp în plus înainte sau după." },
       {
         q: "Cât costă?",
-        a: "250 de lei o ședință. Pachetul de 5 ședințe costă 1.150 de lei, iar pachetul de 10 ședințe costă 2.000 de lei. Nu ești obligat să iei un pachet din prima.",
+        a: "Prețul unei ședințe și al pachetelor de 5 și de 10 ședințe îl găsești la Servicii & Prețuri. Nu ești obligat să iei un pachet din prima.",
       },
       { q: "Trebuie să mă dezbrac?", a: "Nu. Stai pe scaun cu hainele pe tine. Nu te atinge nimeni." },
       {
@@ -255,9 +251,6 @@ export const lpEmsellaRo: LpEmsellaContent = {
     },
     contraindicatii:
       "Confirm că nu sunt însărcinată, nu am stimulator cardiac, nu am implanturi metalice în zona pelvină și nu am sterilet de cupru.",
-    priceNote:
-      "250 de lei o ședință. 1.150 de lei pachetul de 5 ședințe. 2.000 de lei pachetul de 10 ședințe. Poți începe cu o singură ședință și decizi după.",
-    pretOk: "Am citit și sunt de acord cu aceste prețuri.",
     consent: "Sunt de acord să fiu contactat în legătură cu aplicarea mea.",
     submit: "Trimite aplicarea →",
     sending: "Se trimite…",
@@ -271,7 +264,6 @@ export const lpEmsellaRo: LpEmsellaContent = {
       situatie: "Alege varianta care se potrivește cel mai bine.",
       durata: "Alege de cât timp ai problema asta.",
       contraindicatii: "Trebuie să confirmi că nu ai contraindicații ca să poți trimite formularul.",
-      pretOk: "Trebuie să confirmi că ești de acord cu aceste prețuri ca să poți trimite formularul.",
       consent: "Trebuie să bifezi acordul de a fi contactat ca să poți trimite formularul.",
       form: "A apărut o eroare. Te rugăm să încerci din nou.",
     },

@@ -15,6 +15,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { siteGraph } from "@/components/seo/schema";
 import { PointerSpotlight } from "@/components/ui/PointerSpotlight";
 import { Toasts } from "@/components/ui/Toasts";
+import { UtmCapture } from "@/components/layout/UtmCapture";
 
 // latin-ext for the Romanian diacritics (ă â î ș ț). ONE typeface for the whole
 // site (client request): headlines and body text are both Instrument Sans.
@@ -34,8 +35,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     metadataBase: new URL(en ? SITE_URLS.en : SITE_URLS.ro),
     title: { default: "Emmanuel CliniX", template: "%s — Emmanuel CliniX" },
     description: en
-      ? "Applied neuroscience clinic in Bucharest. See what is really happening in your brain with BrainMap — then decide."
-      : "Clinică de neuroștiință aplicată în București. Vezi ce se întâmplă, de fapt, în creierul tău cu BrainMap — apoi decizi.",
+      ? "Applied neuroscience clinic. See what is really happening in your brain with BrainMap — then decide."
+      : "Clinică de neuroștiință aplicată. Vezi ce se întâmplă, de fapt, în creierul tău cu BrainMap — apoi decizi.",
     openGraph: { type: "website", siteName: "Emmanuel CliniX", locale: en ? "en_GB" : "ro_RO" },
     verification: siteVerification(en),
   };
@@ -94,6 +95,7 @@ export default async function LocaleLayout({
               <PointerSpotlight />
               <Toasts />
               <Analytics />
+              <UtmCapture />
             </ImageOverridesProvider>
           </VideoOverridesProvider>
         </LocaleProvider>

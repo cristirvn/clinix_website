@@ -6,7 +6,7 @@ export const CONDITIONS_EN: ConditionsContent = {
   seo: {
     title: "How we help",
     description:
-      "Anxiety, panic attacks, insomnia, burnout, focus, mood, migraines, stress, habits out of control and a weak pelvic floor. How we can help at Emmanuel CliniX in Bucharest.",
+      "Anxiety, panic attacks, insomnia, burnout, focus, mood, migraines, stress, habits out of control and a weak pelvic floor. How we can help at Emmanuel CliniX.",
   },
   hero: {
     eyebrow: "How we help",

@@ -7,7 +7,12 @@ import { getTherapistList } from "@/content/therapists";
 import { DEVICE_IDS, DEVICE_MEDIA, DEVICE_TEXT_FIELDS, type DeviceCopy, type DeviceTextField } from "@/content/pages/equipment";
 import { equipment as equipmentRo } from "@/content/pages/ro/equipment";
 import { equipment as equipmentEn } from "@/content/pages/en/equipment";
-import { AdminApp, type AdminDevice, type AdminService } from "@/components/admin/AdminApp";
+import { AdminApp, type AdminDevice, type AdminService, type AdminTeamMember } from "@/components/admin/AdminApp";
+import { team as teamRo } from "@/content/pages/ro/team";
+import { team as teamEn } from "@/content/pages/en/team";
+import { TEAM_MEMBERS, isTeamBioId, isTeamProfileId } from "@/content/team";
+import { getTherapist } from "@/content/therapists";
+import { GOOGLE_REVIEWS, GOOGLE_REVIEWS_URL } from "@/content/reviews";
 import { LoginForm } from "@/components/admin/LoginForm";
 
 export const dynamic = "force-dynamic";
@@ -62,7 +67,35 @@ export default async function AdminPage() {
     ...DEVICE_MEDIA[id],
     defaults: { ro: textOf(equipmentRo.devices[id]), en: textOf(equipmentEn.devices[id]) },
   }));
+  // /admin → Echipa: every member's portrait; the four with their own page also their video and description.
+  const pageText = (id: string, locale: "ro" | "en"): string => {
+    if (isTeamProfileId(id)) return (locale === "ro" ? teamRo : teamEn).profile.items[id].about.join("\n");
+    return getTherapist(locale, id)?.about.paragraphs.join("\n") ?? "";
+  };
+  const team: AdminTeamMember[] = teamRo.members.items.map((m) => {
+    const meta = TEAM_MEMBERS[m.id];
+    return {
+      id: m.id,
+      name: m.name,
+      role: m.role,
+      photo: meta.photo,
+      video: meta.video,
+      href: meta.page,
+      bio: isTeamBioId(m.id) ? { id: m.id, defaults: { ro: pageText(m.id, "ro"), en: pageText(m.id, "en") } } : null,
+    };
+  });
+  const reviews = GOOGLE_REVIEWS.map((r) => ({ name: r.name, quote: r.quote.ro }));
   return (
-    <AdminApp initial={data} services={services} devices={devices} storage={storageMode()} uploadMode={uploadMode()} loadError={loadError} />
+    <AdminApp
+      initial={data}
+      services={services}
+      devices={devices}
+      team={team}
+      reviews={reviews}
+      reviewsFallback={GOOGLE_REVIEWS_URL}
+      storage={storageMode()}
+      uploadMode={uploadMode()}
+      loadError={loadError}
+    />
   );
 }

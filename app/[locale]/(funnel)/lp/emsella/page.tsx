@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Card, CheckItem, Container, Eyebrow, Faq, Section, SectionHead, buttonClass, HeroPanel } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
+import { L } from "@/components/ui/L";
+import { ArrowIcon } from "@/components/ui/icons";
 import { VideoPlayer } from "@/components/ui/VideoPlayer";
 import { FunnelFooter } from "@/components/layout/FunnelChrome";
 import { EmsellaApply } from "@/components/lp-emsella/EmsellaApply";
@@ -182,20 +184,11 @@ export default async function LpEmsellaPage({ params }: Props) {
             </CheckItem>
           ))}
         </ul>
-        <div className="mx-auto mt-14 grid max-w-4xl gap-4 sm:grid-cols-3">
-          {c.offer.prices.map((p, i) => (
-            <div
-              key={p.label}
-              className={`rounded-[var(--radius)] border p-7 text-center ${
-                i === c.offer.prices.length - 1 ? "border-dark bg-dark text-on-dark" : "border-line bg-surface"
-              }`}
-            >
-              <p className={`text-sm font-semibold ${i === c.offer.prices.length - 1 ?"text-on-dark-soft":"text-ink-soft"}`}>
-                {p.label}
-              </p>
-              <p className="mt-3 font-display text-4xl sm:text-[2.6rem]">{p.amount}</p>
-            </div>
-          ))}
+        <div className="mt-12 text-center">
+          <L href="/tarife" className="link-draw inline-flex min-h-11 items-center gap-2 text-lg font-semibold text-primary">
+            {c.offer.priceLink}
+            <ArrowIcon size={18} />
+          </L>
         </div>
         <div className="mx-auto mt-10 max-w-3xl space-y-4 text-lg text-ink-soft">
           {c.offer.notes.map((n) => (
