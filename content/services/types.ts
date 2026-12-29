@@ -15,13 +15,23 @@ export interface ServiceContent {
   seo: PageSeo;
   /** Short name + one line, used on the /servicii cards and the condition cards. */
   card: { name: string; short: string };
-  hero: { eyebrow: string; title: string; lead: string; videoTitle: string };
+  hero: {
+    eyebrow: string;
+    /** A "\n" forces a line break (each line stays on one line from tablet up, smaller type). */
+    title: string;
+    lead: string;
+    videoTitle: string;
+    /** Optional button under the video. */
+    cta?: PageLink;
+  };
   /** Key in `content/media.ts` — leave its `src` empty until the clinic sends the file. */
   video: VideoKey;
   what: { eyebrow: string; title: string; paragraphs: string[] };
   session: {
     eyebrow: string;
     title: string;
+    /** Optional line under the title. */
+    lead?: string;
     steps: Array<{ title: string; text: string }>;
     /** Quick facts shown next to the steps (duration, clothes on, …). */
     facts: string[];
@@ -38,6 +48,10 @@ export interface ServiceContent {
   safety: {
     eyebrow: string;
     title: string;
+    /** Optional line under the title. */
+    lead?: string;
+    /** Optional heading over the left column (the ticked points). */
+    pointsTitle?: string;
     points: string[];
     notTitle: string;
     notFor: string[];

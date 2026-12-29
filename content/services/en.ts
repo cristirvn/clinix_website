@@ -451,14 +451,29 @@ export const SERVICES_EN: ServicesLocale = {
       },
       session: {
         eyebrow: "How it goes",
-        title: "Step by step, at your own pace",
+        title: "What a session looks like, step by step",
+        lead: "You don’t need to come prepared. You don’t need to know where to start. That’s our job.",
         steps: [
-          { title: "The first meeting", text: "You tell us what brought you to us and together we agree what you would like to change." },
-          { title: "The sessions", text: "Usually once a week, at the clinic. You talk as much as you like, in whatever way you like." },
-          { title: "Between sessions", text: "Sometimes you get small exercises, to put into practice what you discussed." },
-          { title: "Taking stock", text: "From time to time you look together at what has changed and what comes next." },
+          {
+            title: "The first meeting",
+            text: "You tell us what brought you here, as much as you want and in whatever way you want. If you don’t know where to start, the therapist asks questions. At the end you decide whether you want to carry on, without having to explain anything to anyone.",
+          },
+          {
+            title: "The sessions",
+            text: "About once a week, 50–60 minutes, at the clinic. No subject is too small or too strange. If one day you don’t want to talk about something, you don’t.",
+          },
+          { title: "Between sessions", text: "Sometimes you’ll leave with a simple exercise to try before next time." },
+          {
+            title: "Taking stock",
+            text: "From time to time you look back together: what has changed, what hasn’t worked, what comes next. And when you get where you wanted to be, you stop. The aim isn’t for you to keep coming for ever; it’s to get lasting results as quickly as possible.",
+          },
         ],
-        facts: ["Sessions of about 50 minutes", "Everything stays confidential", "No referral needed", "You set the pace"],
+        facts: [
+          "50 minutes, usually once a week",
+          "Confidential, by law and by our code of ethics",
+          "You don’t need a diagnosis to come",
+          "You set the pace and you decide when to stop",
+        ],
       },
       helps: {
         eyebrow: "Who it is for",
@@ -469,16 +484,20 @@ export const SERVICES_EN: ServicesLocale = {
       safety: {
         eyebrow: "Good to know",
         title: "Is it for me?",
+        lead: "Most people get in touch after putting it off for months, convinced that what they have isn’t serious enough. It almost always is.",
+        pointsTitle: "Yes, if you recognise yourself here",
         points: [
-          "Everything stays between you and your psychotherapist.",
-          "Nobody judges you. You only say what you want to say.",
-          "You can ask at any time how we work and why.",
-          "You can change the pace or stop at any time.",
+          "You feel tired, weighed down or empty, for no reason you could point to",
+          "You have anxiety, panic attacks or a restlessness that won’t leave you alone",
+          "You are going through a break-up, a loss or a change that has turned your life upside down",
+          "You keep arguing with the same people, in the same ways",
+          "On the outside you function well; on the inside it’s hard",
+          "You don’t know exactly what’s wrong. You just know you don’t want to go on like this",
         ],
-        notTitle: "When you need something else first",
+        notTitle: "If you need something else first",
         notFor: [
-          "If you are having thoughts of harming yourself, call 112 now",
-          "If you need medication, we will refer you to a psychiatrist",
+          "If you are thinking of harming yourself, don’t wait for an appointment. Call 112 or go to the nearest A&E. You will be taken seriously there.",
+          "If you need medication, psychotherapy alone isn’t enough. We refer you to our psychiatrist and, if you wish, we work alongside them.",
         ],
       },
       faq: {
@@ -492,7 +511,7 @@ export const SERVICES_EN: ServicesLocale = {
           },
           {
             q: "How much does a session cost?",
-            a: "We tell you the price on the phone, before the first session, and no other costs appear along the way.",
+            a: "A psychotherapy session costs 500 RON.",
           },
           { q: "What happens to what I say?", a: "It stays confidential and doesn’t reach anyone else." },
         ],
@@ -500,7 +519,7 @@ export const SERVICES_EN: ServicesLocale = {
       cta: {
         title: "Shall we talk?",
         text: "Leave your number and we’ll call you. We’ll listen and find the first step together.",
-        primary: { label: "Request a call back →", href: "/contact" },
+        primary: { label: "Fill in the form →", href: "/contact#formular" },
         secondary: { label: "Or take a free test", href: "/chestionare" },
       },
     },
@@ -520,9 +539,10 @@ export const SERVICES_EN: ServicesLocale = {
       },
       hero: {
         eyebrow: "Psychiatry",
-        title: "A doctor who hears you out",
-        lead: "A consultation with a consultant psychiatrist who takes the time to understand what is happening to you and tells you clearly what your options are.",
+        title: "You don’t have to be a “serious case”\nto see a psychiatrist",
+        lead: "A 60-minute consultation with a psychiatrist. You tell your story and find out clearly what is happening to you and what your options are — including the ones that don’t start with a prescription.",
         videoTitle: "How a psychiatric consultation works at Emmanuel CliniX",
+        cta: { label: "Book a consultation →", href: "/contact#formular" },
       },
       video: "servicePsihiatrie",
       what: {

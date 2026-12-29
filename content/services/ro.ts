@@ -475,30 +475,31 @@ export const SERVICES_RO: ServicesLocale = {
       },
       session: {
         eyebrow: "Cum decurge",
-        title: "Pas cu pas, în ritmul tău",
+        title: "Cum arată o ședință, pas cu pas",
+        lead: "Nu trebuie să vii pregătit. Nu trebuie să știi de unde să începi. Asta e treaba noastră.",
         steps: [
           {
             title: "Prima întâlnire",
-            text: "Ne spui ce te-a adus la noi și stabilim împreună ce ai vrea să se schimbe.",
+            text: "Ne spui ce te-a adus aici, cât și cum vrei. Dacă nu știi de unde să începi, terapeutul pune întrebări. La final decizi dacă vrei să continui, fără să explici nimic nimănui.",
           },
           {
             title: "Ședințele",
-            text: "De obicei o dată pe săptămână, la cabinet. Vorbești cât vrei și cum vrei.",
+            text: "Cam o dată pe săptămână, 50-60 de minute, la cabinet. Nu există subiect prea mic sau prea ciudat. Dacă într-o zi nu vrei să vorbești despre ceva, nu vorbești.",
           },
           {
             title: "Între ședințe",
-            text: "Uneori primești mici exerciții, ca să pui în practică ce ați discutat.",
+            text: "Uneori o să pleci cu un exercițiu simplu de încercat până data viitoare.",
           },
           {
             title: "Facem bilanțul",
-            text: "Din când în când vedeți împreună ce s-a schimbat și ce urmează.",
+            text: "Din când în când vă uitați înapoi împreună: ce s-a schimbat, ce n-a mers, ce urmează. Iar când ajungi unde voiai să ajungi, vă opriți. Scopul nu e să vii la nesfârșit, ci scopul e să obții rezultate de durată cât mai repede.",
           },
         ],
         facts: [
-          "Ședințe de cam 50 de minute",
-          "Totul rămâne confidențial",
-          "Nu ai nevoie de trimitere",
-          "Tu decizi ritmul",
+          "50 de minute, de obicei o dată pe săptămână",
+          "Confidențial, prin lege și prin codul deontologic",
+          "Nu trebuie să ai un diagnostic ca să vii",
+          "Tu decizi ritmul și tu decizi când te oprești",
         ],
       },
       helps: {
@@ -510,16 +511,20 @@ export const SERVICES_RO: ServicesLocale = {
       safety: {
         eyebrow: "Ce trebuie să știi",
         title: "E pentru mine?",
+        lead: "Cei mai mulți oameni ne scriu după ce au amânat luni de zile, convinși că ce au ei nu e destul de serios. Aproape întotdeauna, este.",
+        pointsTitle: "Da, dacă te regăsești aici",
         points: [
-          "Totul rămâne între tine și psihoterapeut.",
-          "Nimeni nu te judecă. Spui doar ce vrei să spui.",
-          "Poți întreba oricând cum lucrăm și de ce.",
-          "Poți schimba ritmul sau te poți opri oricând.",
+          "Ești obosit, apăsat sau gol, fără un motiv pe care să-l poți arăta cuiva",
+          "Ai anxietate, atacuri de panică sau o neliniște care nu-ți dă pace",
+          "Treci printr-o despărțire, o pierdere sau o schimbare care te-a dat peste cap",
+          "Te cerți mereu cu aceiași oameni, în aceleași feluri",
+          "Pe dinafară funcționezi bine, pe dinăuntru e greu",
+          "Nu știi exact ce ai. Știi doar că nu mai vrei așa",
         ],
-        notTitle: "Când ai nevoie de altceva întâi",
+        notTitle: "Dacă ai nevoie de altceva întâi",
         notFor: [
-          "Dacă ai gânduri să îți faci rău, sună acum la 112",
-          "Dacă ai nevoie de medicamente, te îndrumăm către un medic psihiatru",
+          "Dacă te gândești să îți faci rău, nu aștepta o programare. Sună la 112 sau mergi la cea mai apropiată cameră de gardă. Ești luat în serios acolo.",
+          "Dacă ai nevoie de medicație, psihoterapia singură nu e de ajuns. Te îndrumăm către medicul nostru psihiatru și, dacă vrei, lucrăm în paralel cu el.",
         ],
       },
       faq: {
@@ -533,7 +538,7 @@ export const SERVICES_RO: ServicesLocale = {
           },
           {
             q: "Cât costă o ședință?",
-            a: "Îți spunem prețul la telefon, înainte de prima ședință, și nu apar alte costuri pe parcurs.",
+            a: "Prețul unei ședințe de psihoterapie este de 500 lei.",
           },
           {
             q: "Ce se întâmplă cu ce spun?",
@@ -544,7 +549,7 @@ export const SERVICES_RO: ServicesLocale = {
       cta: {
         title: "Vrei să vorbim?",
         text: "Lasă-ne numărul și te sunăm noi. Te ascultăm și găsim împreună primul pas.",
-        primary: { label: "Te sunăm noi →", href: "/contact" },
+        primary: { label: "Completează formularul →", href: "/contact#formular" },
         secondary: { label: "Sau fă un test gratuit", href: "/chestionare" },
       },
     },
@@ -564,9 +569,10 @@ export const SERVICES_RO: ServicesLocale = {
       },
       hero: {
         eyebrow: "Psihiatrie",
-        title: "Un medic care te ascultă până la capăt",
-        lead: "Consult cu un medic specialist psihiatru, care își face timp să înțeleagă ce ți se întâmplă și îți spune clar ce opțiuni ai.",
+        title: "Nu trebuie să fii „caz grav”\nca să mergi la psihiatru",
+        lead: "Consultație de 60 minute cu un medic psihiatru. Îți spui povestea și afli clar ce se întâmplă cu tine și ce opțiuni ai — inclusiv pe cele care nu încep cu o rețetă.",
         videoTitle: "Cum decurge consultul psihiatric la Emmanuel CliniX",
+        cta: { label: "Programează o consultație →", href: "/contact#formular" },
       },
       video: "servicePsihiatrie",
       what: {
