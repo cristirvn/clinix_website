@@ -1,6 +1,7 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { isPlausibleEmail, isPlausiblePhone, isValidEmailShape } from "@/lib/contact-validation";
+import { LOCATION_COOKIE, LOCATION_INFO, isLocationId } from "@/lib/locations";
 
 /**
  * Every form on the site posts here. The lead is validated, spam-filtered and
@@ -53,7 +54,7 @@ const WEBHOOK_ENV = {
   contact: "GHL_WEBHOOK_URL_CONTACT",
 } as const;
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (isRateLimited(ip)) {
     return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
@@ -91,6 +92,9 @@ export async function POST(request: Request) {
   }
 
   const host = request.headers.get("host") ?? "";
+  // The clinic picked in the header / first-visit chooser. Always in Romanian: the staff reads it.
+  const chosen = request.cookies.get(LOCATION_COOKIE)?.value;
+  const loc = isLocationId(chosen) ? chosen : null;
   const payload = {
     ...lead,
     ...fields,
@@ -98,11 +102,12 @@ export async function POST(request: Request) {
     sursa: fields?.sursa ?? form,
     grup: group,
     limba: locale,
+    clinica: loc ? LOCATION_INFO[loc].name.ro : "nealeasă",
     domeniu: host,
     pagina: page ?? "",
     consimtamant: consent ? "da" : "nu",
     consimtamant_la: new Date().toISOString(),
-    tags: [`site-${locale}`, `grup-${group}`, form].join(","),
+    tags: [`site-${locale}`, `grup-${group}`, form, ...(loc ? [`clinica-${loc}`] : [])].join(","),
     source: "website",
     submittedAt: new Date().toISOString(),
   };
